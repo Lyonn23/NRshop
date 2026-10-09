@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Entra a Ninja's Rise: aventuras, comunidad y una tienda llena de recompensas para Minecraft."
+    />
+    <meta name="theme-color" content="#11141b" />
+    <title>Ninja's Rise — Tu próxima aventura</title>
+    <link rel="icon" type="image/png" href="assets/ninja-rise-favicon.png?v=20261008-icon-update" />
+    <link rel="stylesheet" href="css/shared.css?v=20261008-button-spacing" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/home.css?v=20261008-wiki-mark" />
+    <script src="assets/site-media.js?v=20261008-section-art" defer></script>
+    <script src="app.js?v=20261008-section-art" defer></script>
+  </head>
+  <body>
+    <div class="announcement">
+      <span class="announcement__spark">✦</span>
+      BETA ABIERTA
+      <span class="announcement__divider">/</span>
+      <a href="tienda.html">Descubre las novedades <span aria-hidden="true">↗</span></a>
+      <span class="announcement__spark">✦</span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Ninja's Rise, inicio">
+        <img class="brand__logo" src="assets/ninja-rise-wordmark.png" alt="" width="64" height="48" />
+        <span class="brand__name">NINJA'S <b>RISE</b><small>MINECRAFT SERVER</small></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="main-nav__link is-active" href="#inicio">Inicio</a>
+        <a class="main-nav__link" href="#wiki">Wiki</a>
+        <a class="main-nav__link" href="tienda.html">Tienda</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="discord-button" href="https://discord.com/invite/btfUdFeqmn" target="_blank" rel="noopener noreferrer"><img class="discord-glyph" src="assets/discord-icon-white.png" alt="" aria-hidden="true" /><span>Discord</span></a>
+        <button class="server-address" type="button" data-copy-server>
+          <span class="server-address__dot"></span>
+          <span class="server-address__copy"><strong>IP DEL SERVIDOR</strong><small>play.ninjasrise.net</small></span>
+          <span class="server-address__arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero__grid" aria-hidden="true"></div>
+        <div class="hero__glow hero__glow--one" aria-hidden="true"></div>
+        <div class="hero__glow hero__glow--two" aria-hidden="true"></div>
+        <div class="hero__content">
+          <div class="eyebrow"><span class="eyebrow__line"></span> TU LEYENDA COMIENZA AQUÍ <span class="eyebrow__line"></span></div>
+          <img class="hero__logo" src="assets/ninja-rise-server-logo.png" alt="Ninja's Rise" width="1637" height="768" />
+          <p class="hero__description">Explora nuevos mundos. Forja tu camino.<br />Haz historia en <strong>Ninja's Rise</strong>.</p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="https://discord.com/invite/btfUdFeqmn" target="_blank" rel="noopener noreferrer"><img class="discord-glyph" src="assets/discord-icon-white.png" alt="" aria-hidden="true" /><span>UNIRSE A DISCORD</span><span aria-hidden="true">→</span></a>
+            <a class="button button--outline" href="https://ninjariseshop.tip4serv.com">IR A LA TIENDA <span aria-hidden="true">↗</span></a>
+            <!-- Se agregó data-copy-server aquí abajo -->
+            <button class="button button--outline" type="button" data-copy-server><span class="play-icon" aria-hidden="true">▶</span> COPIAR IP</button>
+          </div>
+          <div class="hero__meta">
+            <span><i class="status-dot status-dot--pending"></i> SERVIDOR EN PREPARACIÓN</span>
+            <span class="hero__meta-divider"></span>
+            <span>JAVA · VERSIÓN 1.12.2</span>
+          </div>
+        </div>
+
+        <!-- SECCIÓN DE ILUSTRACIÓN LIMPIA -->
+        <div class="hero-art" aria-label="Ilustración principal de Ninja's Rise">
+          <!-- Montaña de fondo conservada -->
+          <div class="mountain mountain--back"></div>
+          <div class="mountain mountain--front"></div>
+
+          <!-- Imagen principal colocada directamente -->
+          <img class="hero-art__image" src="assets/ninja-rise-home-ninjas.png" alt="Ninja's Rise Personajes" />
+
+        </div>
+      </section>
+
+      <section class="community-strip" id="comunidad" aria-label="Comunidad de Ninja's Rise">
+        <div class="community-strip__intro"><span class="section-kicker">UNA COMUNIDAD. MIL AVENTURAS.</span><strong>Tu equipo te espera.</strong></div>
+        <div class="community-stat"><span class="community-stat__icon">♟</span><span><b>ENCUENTRA TU CLAN</b><small>Conoce a tu próxima party</small></span></div>
+        <div class="community-stat"><span class="community-stat__icon">⚔</span><span><b>PRÓXIMOS EVENTOS</b><small>Descubre actividades del servidor</small></span></div>
+        <a class="community-join" href="tienda.html">ÚNETE A LA AVENTURA <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="wiki-promo section-wrap" id="wiki" aria-labelledby="wiki-promo-title">
+        <div class="wiki-promo__art" aria-hidden="true"><span>忍</span><i></i><b></b></div>
+        <div class="wiki-promo__content">
+          <span class="section-kicker">GUÍA OFICIAL DE NINJA'S RISE</span>
+          <h2 id="wiki-promo-title">CONOCE EL CAMINO<br /><span>DEL SHINOBI.</span></h2>
+          <p>Consulta las normas, aprende a entrar al servidor y descubre las guías de la comunidad.</p>
+          <a class="button button--primary" href="wiki.html">ABRIR LA WIKI <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="faq-section section-wrap" id="preguntas">
+        <div class="section-heading">
+          <div><span class="section-kicker">ANTES DE ENTRAR AL DOJO</span><h2>PREGUNTAS <span>FRECUENTES.</span></h2></div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿Qué tipo de servidor es Ninja's Rise?</summary>
+            <p>Ninja's Rise es un servidor SANDBOX inspirado en el universo de Naruto, donde podrás avanzar y escribir tu propia historia y volverte un ninja legendario.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué versión necesito para jugar?</summary>
+            <p>Ninja's Rise está preparado para Minecraft Java 1.12.2, asegurate de que tu launcher tenga esta versión para poder jugar.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Necesito descargar mods?</summary>
+            <p>Si, el servidor cuenta con variedad de mods agregados para mejorar la experiencia del usuario a la hora de jugar, en discord está lo que se debe descargar.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Tengo que comprar algo para jugar?</summary>
+            <p>Actualmente el servidor se encuentra en fase de desarrollo, aquellos que deseen jugar antes de su lanzamiento oficial pueden adquirir el rango de BETATESTER en la tienda oficial.</p>
+          </details>
+        </div>
+        <a class="faq-store-link" href="tienda.html">CONSULTAR LA TIENDA <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <footer class="site-footer"><a class="brand brand--footer" href="#inicio"><img class="brand__logo" src="assets/ninja-rise-wordmark.png" alt="" width="46" height="32" /><span class="brand__name">NINJA'S <b>RISE</b><small>MINECRAFT NETWORK</small></span></a><span>HECHO PARA AVENTUREROS. <span class="footer-dot">✦</span> © 2026 NINJA'S RISE</span><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
+    </main>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+  </body>
+</html>

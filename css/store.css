@@ -1,0 +1,44 @@
+.store-section { padding: 68px 0 38px; background: #15181e; border-top: 1px solid #292c31; }
+.store-top { display: flex; align-items: end; justify-content: space-between; padding-bottom: 28px; }
+.hosted-store-page .store-title h1 { margin: 8px 0 0; font-family: var(--font-display); font-size: clamp(38px,5vw,52px); }
+.hosted-store-page .store-title h1 span { color: var(--orange); }
+.store-title p { margin: 9px 0 0; color: #b9bac1; font-size: 14px; }
+.hosted-store-status { margin: 0 auto 18px; color: #a7abb4; font-size: 13px; line-height: 1.6; }
+.hosted-store-status.is-error { color: #ff858c; }
+.hosted-store-card { min-height: 380px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); overflow: hidden; border: 1px solid #3a3438; background: linear-gradient(120deg,#1b171d,#17191f 58%); }
+
+/* Contenedor de la imagen reemplazado con ninja-rise-store-mark.png */
+.hosted-store-card__art { 
+  min-height: 380px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  position: relative; 
+  overflow: hidden; 
+  background-color: #17191f;
+  background-image: url('../assets/ninja-rise-store-mark.png'); 
+  background-position: center; 
+  background-repeat: no-repeat; 
+  background-size: contain; 
+}
+
+/* Ocultar cualquier elemento hijo dibujado previamente */
+.hosted-store-card__art > * { display: none; }
+
+.hosted-store-card__content { display: flex; flex-direction: column; align-items: start; justify-content: center; gap: 14px; padding: clamp(24px,5vw,58px); }
+.hosted-store-card__content h2 { margin: 0; font-family: var(--font-display); font-size: clamp(35px,4vw,52px); line-height: .98; }
+.hosted-store-card__content h2 em { color: var(--orange-light); font-style: normal; }
+.hosted-store-card__content p { max-width: 560px; margin: 0; color: #b9bac1; font-size: 14px; line-height: 1.8; }
+.hosted-store-card__content .button { min-height: 52px; }
+.hosted-store-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.hosted-store-benefits { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-top: 18px; }
+.hosted-store-benefits article { padding: 20px; border: 1px solid #30333a; background: #171b21; }
+.hosted-store-benefits article > span { color: var(--orange-light); font-family: var(--font-display); font-size: 13px; letter-spacing: .1em; }
+.hosted-store-benefits h3 { margin: 10px 0 7px; font-family: var(--font-display); font-size: 21px; }
+.hosted-store-benefits p { margin: 0; color: #a9adb5; font-size: 12px; line-height: 1.7; }
+@media (max-width: 760px) {
+  .hosted-store-card { grid-template-columns: 1fr; }
+  .hosted-store-card__art { min-height: 220px; }
+  .hosted-store-card__content { padding: 24px; }
+  .hosted-store-benefits { grid-template-columns: 1fr; }
+}
