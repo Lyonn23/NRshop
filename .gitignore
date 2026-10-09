@@ -1,3 +1,4 @@
+node_modules/
+tienda-backend/
 .env
-data/
-assets/products/
+.git/
