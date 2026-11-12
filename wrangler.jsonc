@@ -2,13 +2,19 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ninjasrise",
   "compatibility_date": "2026-10-06",
-  "assets": {
-    "directory": ".",
-    "exclude": [
-      "node_modules/**",
-      "tienda-backend/**",
-      ".env*",
-      ".git/**"
+  "build": {
+    "command": "npm run build",
+    "watch_dir": [
+      "app.js",
+      "wiki.js",
+      "assets",
+      "css",
+      "index.html",
+      "tienda.html",
+      "wiki.html"
     ]
+  },
+  "assets": {
+    "directory": "./dist"
   }
 }

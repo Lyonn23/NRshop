@@ -1,11 +1,35 @@
 import { createServer } from 'node:http';
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { basename, extname, normalize, resolve, sep } from 'node:path';
+import { extname, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = resolve(fileURLToPath(new URL('.', import.meta.url)));
+const projectRoot = resolve(fileURLToPath(new URL('.', import.meta.url)));
+const distRoot = resolve(projectRoot, 'dist');
+const wantsBuiltSite = process.argv.includes('--dist') || process.env.NODE_ENV === 'production';
+const useBuiltSite = wantsBuiltSite && existsSync(resolve(distRoot, 'index.html'));
+const root = useBuiltSite ? distRoot : projectRoot;
 const port = Number(process.env.PORT || 3000);
 const baseUrl = (process.env.BASE_URL || `http://localhost:${port}`).replace(/\/$/, '');
+
+if (wantsBuiltSite && !useBuiltSite) {
+  console.warn('No se encontró dist/index.html. Ejecuta "npm run build"; se usarán los archivos fuente.');
+}
+
+// Solo estos archivos y carpetas se pueden pedir desde el navegador.
+// Cualquier otra cosa (server.js, .env, .git, configs, etc.) responde 404.
+const publicFiles = new Set([
+  'index.html',
+  'tienda.html',
+  'wiki.html',
+  'app.js',
+  'wiki.js',
+  'robots.txt',
+  'sitemap.xml',
+  'favicon.ico',
+  'site.webmanifest',
+]);
+const publicDirectories = ['assets', 'css'];
 const tip4ServStoreUrl = (() => {
   const value = (process.env.TIP4SERV_STORE_URL || 'https://ninjariseshop.tip4serv.com').trim();
   if (!value) return '';
@@ -20,6 +44,9 @@ function json(res, status, data) {
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Cross-Origin-Resource-Policy': 'same-origin',
   });
   res.end(JSON.stringify(data));
 }
@@ -43,6 +70,15 @@ function contentType(path) {
   })[extension] || 'application/octet-stream';
 }
 
+function publicPath(pathname) {
+  const relativePath = normalize(pathname.replace(/^\/+/, '')).split(sep).join('/');
+  if (!relativePath || relativePath.startsWith('..') ||
+      relativePath.split('/').some((segment) => !segment || segment.startsWith('.'))) return '';
+  if (publicFiles.has(relativePath)) return relativePath;
+  if (publicDirectories.some((directory) => relativePath.startsWith(`${directory}/`))) return relativePath;
+  return '';
+}
+
 async function serveStatic(req, res, url) {
   let pathname;
   try {
@@ -50,14 +86,13 @@ async function serveStatic(req, res, url) {
   } catch {
     return fail(res, 400, 'Ruta no válida.');
   }
+  if (pathname.includes('\0')) return fail(res, 400, 'Ruta no válida.');
 
-  const filePath = resolve(root, normalize(pathname.replace(/^\/+/, '')));
-  const isInside = (directory) => filePath === directory || filePath.startsWith(`${directory}${sep}`);
-  if (!filePath.startsWith(`${root}${sep}`) || filePath === resolve(root, 'server.js') ||
-      basename(filePath).startsWith('.env') || isInside(resolve(root, 'data')) ||
-      isInside(resolve(root, 'node_modules'))) {
-    return fail(res, 404, 'No encontrado.');
-  }
+  const relativePath = publicPath(pathname);
+  if (!relativePath) return fail(res, 404, 'No encontrado.');
+
+  const filePath = resolve(root, relativePath);
+  if (!filePath.startsWith(`${root}${sep}`)) return fail(res, 404, 'No encontrado.');
 
   try {
     const content = await readFile(filePath);
@@ -66,9 +101,11 @@ async function serveStatic(req, res, url) {
       'X-Content-Type-Options': 'nosniff',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
       'X-Frame-Options': 'SAMEORIGIN',
+      'Cross-Origin-Resource-Policy': 'same-origin',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
       'Cache-Control': extname(filePath) === '.html' ? 'no-cache' : 'public, max-age=3600',
     });
-    res.end(content);
+    res.end(req.method === 'HEAD' ? undefined : content);
   } catch (error) {
     if (error.code === 'ENOENT' || error.code === 'EISDIR') return fail(res, 404, 'No encontrado.');
     throw error;
@@ -100,7 +137,7 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(port, () => {
-  console.log(`Ninja's Rise listo en ${baseUrl}`);
+  console.log(`Ninja's Rise listo en ${baseUrl} (${useBuiltSite ? 'build minificada' : 'archivos fuente'})`);
   if (!tip4ServStoreUrl) console.warn('Configura TIP4SERV_STORE_URL con la dirección HTTPS de la tienda para habilitar los enlaces.');
 });
 

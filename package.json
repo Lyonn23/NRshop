@@ -7,7 +7,14 @@
     "node": ">=22.5"
   },
   "scripts": {
+    "build": "node build.js",
+    "preview": "npm run build && node --env-file-if-exists=.env server.js --dist",
     "start": "node --env-file-if-exists=.env server.js",
-    "check": "node --check server.js && node --check app.js && node --check assets/site-media.js && node --check wiki.js"
+    "start:prod": "node --env-file-if-exists=.env server.js --dist",
+    "check": "node --check server.js && node --check build.js && node --check app.js && node --check assets/site-media.js && node --check wiki.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "html-minifier-terser": "^7.2.0"
   }
 }
