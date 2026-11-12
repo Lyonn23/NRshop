@@ -125,11 +125,15 @@ pageTransition.setAttribute('aria-label', 'Cargando Ninja’s Rise');
 pageTransition.innerHTML = '<div class="page-transition__content"><img src="assets/ninja-rise-wordmark.png" alt="" /><span class="page-transition__label">PREPARANDO TU CAMINO</span><span class="page-transition__loader" aria-hidden="true"></span></div>';
 document.body.append(pageTransition);
 let transitionTimer;
+let hideTimer;
+
+const isMobileReducedMotion = () => reducedMotion.matches && window.matchMedia('(max-width: 760px)').matches;
 
 function hidePageTransition() {
+  window.clearTimeout(hideTimer);
   pageTransition.classList.add('is-hiding');
-  const duration = reducedMotion.matches ? 0 : 420;
-  window.setTimeout(() => {
+  const duration = isMobileReducedMotion() ? 0 : 420;
+  hideTimer = window.setTimeout(() => {
     pageTransition.classList.remove('is-visible', 'is-hiding', 'is-leaving');
     document.body.classList.remove('page-transitioning');
   }, duration);
@@ -141,13 +145,14 @@ else window.addEventListener('load', hidePageTransition, { once: true });
 window.addEventListener('pageshow', (event) => {
   if (!event.persisted) return;
   window.clearTimeout(transitionTimer);
+  window.clearTimeout(hideTimer);
   pageTransition.classList.remove('is-visible', 'is-hiding', 'is-leaving');
   document.body.classList.remove('page-transitioning');
 });
 
 // LISTENER DE NAVEGACIÓN TRANSICIONES (Ignora el botón de copiar IP)
 document.addEventListener('click', (event) => {
-  if (reducedMotion.matches || event.defaultPrevented || event.button !== 0 ||
+  if (isMobileReducedMotion() || event.defaultPrevented || event.button !== 0 ||
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
       !(event.target instanceof Element)) return;
 
@@ -162,16 +167,26 @@ document.addEventListener('click', (event) => {
   if (destination.origin !== window.location.origin || !isPage ||
       destination.pathname === window.location.pathname) return;
 
+  const file = destination.pathname.split('/').filter(Boolean).pop() || 'index.html';
+  const label = pageTransition.querySelector('.page-transition__label');
+  if (label) {
+    label.textContent = file.startsWith('wiki') ? 'ABRIENDO LA WIKI'
+      : file.startsWith('tienda') ? 'ENTRANDO A LA TIENDA'
+      : file.startsWith('index') ? 'VOLVIENDO AL DOJO'
+      : 'CARGANDO NINJA’S RISE';
+  }
+
   event.preventDefault();
   window.clearTimeout(transitionTimer);
+  window.clearTimeout(hideTimer);
   pageTransition.classList.remove('is-hiding');
   pageTransition.classList.add('is-visible', 'is-leaving');
   document.body.classList.add('page-transitioning');
-  transitionTimer = window.setTimeout(() => window.location.assign(destination.href), 380);
+  transitionTimer = window.setTimeout(() => window.location.assign(destination.href), 420);
 });
 
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
-  const motionTargets = 'main > section, main section section, .hero__content, .community-strip > *, .mode-card, .wiki-sidebar, .wiki-article, .wiki-topic, .faq-item, .store-top, .hosted-store-card, .hosted-store-benefits article, .site-footer';
+if ('IntersectionObserver' in window) {
+  const motionTargets = 'main > section, main section section, .hero__content, .community-strip > *, .mode-card, .wiki-article, .wiki-topic, .faq-item, .store-top, .hosted-store-card, .hosted-store-benefits article, .site-footer';
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
@@ -198,11 +213,101 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     }));
   });
   motionMutationObserver.observe(document.body, { childList: true, subtree: true });
-  reducedMotion.addEventListener('change', (event) => {
-    if (event.matches) {
-      motionMutationObserver.disconnect();
-      revealObserver.disconnect();
-      document.body.classList.remove('has-motion');
-    }
-  });
 }
+
+/* ------------------------------------------------------------------
+   Altura real del header: la usa la wiki en móvil para que el índice
+   flotante y el menú desplegable nunca se monten sobre la barra.
+   ------------------------------------------------------------------ */
+const siteHeader = document.querySelector('.site-header');
+if (siteHeader) {
+  const syncHeaderHeight = () => {
+    document.documentElement.style.setProperty('--site-header-height', `${siteHeader.getBoundingClientRect().height}px`);
+  };
+  syncHeaderHeight();
+  window.addEventListener('load', syncHeaderHeight, { once: true });
+  window.addEventListener('resize', syncHeaderHeight, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+}
+
+/* ------------------------------------------------------------------
+   Movimiento extra solo en escritorio (puntero fino, sin reducción
+   de movimiento). En móvil no se activa nada de esto.
+   ------------------------------------------------------------------ */
+const desktopMotionQuery = window.matchMedia('(min-width: 761px)');
+const hasDesktopMotion = () => desktopMotionQuery.matches;
+const syncDesktopMotion = () => document.body.classList.toggle('desktop-motion', hasDesktopMotion());
+syncDesktopMotion();
+desktopMotionQuery.addEventListener('change', syncDesktopMotion);
+
+const hero = document.querySelector('.hero');
+const heroArt = document.querySelector('.hero-art');
+if (hero && heroArt) {
+  let heroFrame = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  const resetHeroParallax = () => {
+    hero.style.setProperty('--hero-art-x', '0px');
+    hero.style.setProperty('--hero-art-y', '0px');
+    hero.style.setProperty('--hero-glow-x', '0px');
+    hero.style.setProperty('--hero-glow-y', '0px');
+  };
+  hero.addEventListener('pointermove', (event) => {
+    if (!document.body.classList.contains('desktop-motion')) return;
+    const bounds = hero.getBoundingClientRect();
+    pointerX = (event.clientX - bounds.left) / bounds.width - 0.5;
+    pointerY = (event.clientY - bounds.top) / bounds.height - 0.5;
+    if (heroFrame) return;
+    heroFrame = requestAnimationFrame(() => {
+      heroFrame = 0;
+      hero.style.setProperty('--hero-art-x', `${(pointerX * 22).toFixed(2)}px`);
+      hero.style.setProperty('--hero-art-y', `${(pointerY * 14).toFixed(2)}px`);
+      hero.style.setProperty('--hero-glow-x', `${(-pointerX * 34).toFixed(2)}px`);
+      hero.style.setProperty('--hero-glow-y', `${(-pointerY * 24).toFixed(2)}px`);
+    });
+  }, { passive: true });
+  hero.addEventListener('pointerleave', resetHeroParallax);
+}
+
+/* Luz que sigue al cursor sobre las tarjetas (solo escritorio). */
+const spotlightSelector = '.mode-card, .hosted-store-card, .hosted-store-benefits article, .wiki-promo, .faq-item, .community-strip';
+let spotlightFrame = 0;
+let spotlightTarget = null;
+let spotlightX = 0;
+let spotlightY = 0;
+document.addEventListener('pointermove', (event) => {
+  if (!document.body.classList.contains('desktop-motion')) return;
+  const target = event.target instanceof Element ? event.target.closest(spotlightSelector) : null;
+  if (!target) return;
+  spotlightTarget = target;
+  spotlightX = event.clientX;
+  spotlightY = event.clientY;
+  if (spotlightFrame) return;
+  spotlightFrame = requestAnimationFrame(() => {
+    spotlightFrame = 0;
+    if (!spotlightTarget) return;
+    const bounds = spotlightTarget.getBoundingClientRect();
+    spotlightTarget.style.setProperty('--pointer-x', `${spotlightX - bounds.left}px`);
+    spotlightTarget.style.setProperty('--pointer-y', `${spotlightY - bounds.top}px`);
+  });
+}, { passive: true });
+
+/* Barra de progreso de lectura/scroll (solo escritorio). */
+const scrollProgress = document.createElement('div');
+scrollProgress.className = 'scroll-progress';
+scrollProgress.setAttribute('aria-hidden', 'true');
+document.body.append(scrollProgress);
+let progressFrame = 0;
+const updateScrollProgress = () => {
+  progressFrame = 0;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+  scrollProgress.style.transform = `scaleX(${progress})`;
+};
+const scheduleScrollProgress = () => {
+  if (progressFrame) return;
+  progressFrame = requestAnimationFrame(updateScrollProgress);
+};
+window.addEventListener('scroll', scheduleScrollProgress, { passive: true });
+window.addEventListener('resize', scheduleScrollProgress, { passive: true });
+scheduleScrollProgress();
