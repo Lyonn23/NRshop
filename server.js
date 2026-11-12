@@ -22,8 +22,7 @@ const publicFiles = new Set([
   'index.html',
   'tienda.html',
   'wiki.html',
-  'app.js',
-  'wiki.js',
+  ...(useBuiltSite ? [] : ['app.js', 'wiki.js']),
   'robots.txt',
   'sitemap.xml',
   'favicon.ico',
@@ -70,6 +69,15 @@ function contentType(path) {
   })[extension] || 'application/octet-stream';
 }
 
+function cacheControl(path) {
+  const extension = extname(path).toLowerCase();
+  if (extension === '.html') return 'no-cache';
+  if (extension === '.js' || extension === '.css') {
+    return useBuiltSite ? 'public, max-age=31536000, immutable' : 'no-cache';
+  }
+  return 'public, max-age=3600';
+}
+
 function publicPath(pathname) {
   const relativePath = normalize(pathname.replace(/^\/+/, '')).split(sep).join('/');
   if (!relativePath || relativePath.startsWith('..') ||
@@ -103,7 +111,7 @@ async function serveStatic(req, res, url) {
       'X-Frame-Options': 'SAMEORIGIN',
       'Cross-Origin-Resource-Policy': 'same-origin',
       'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-      'Cache-Control': extname(filePath) === '.html' ? 'no-cache' : 'public, max-age=3600',
+      'Cache-Control': cacheControl(filePath),
     });
     res.end(req.method === 'HEAD' ? undefined : content);
   } catch (error) {

@@ -19,7 +19,8 @@ npm run build
 npm run preview
 ```
 
-- `npm run build` crea `dist/` con HTML, CSS y JavaScript minificados y sin source maps.
+- `npm run build` crea `dist/` con HTML, CSS y JavaScript minificados, con nombres que incluyen un hash y sin source maps.
+- En producción no se publican `app.js`, `wiki.js` ni los CSS fuente: el HTML usa los archivos con hash.
 - `npm run preview` genera la build y sirve `dist/` en `http://localhost:3000`.
 - No edites los archivos de `dist/`: se regeneran en cada build.
 - En producción con Node.js, ejecuta `npm run build` y arranca con `npm run start:prod`.

@@ -89,6 +89,71 @@ function configureTip4ServLinks() {
 
 configureTip4ServLinks();
 
+/* ------------------------------------------------------------------
+   Enlaces internos con #: desplazan a la sección sin dejar el hash
+   visible en la barra de direcciones.
+   ------------------------------------------------------------------ */
+function cleanAddressHash() {
+  if (!window.location.hash) return;
+  try {
+    window.history.replaceState(
+      window.history.state,
+      '',
+      `${window.location.pathname}${window.location.search}`,
+    );
+  } catch {
+    // Algunos navegadores restringen replaceState en contextos especiales.
+  }
+}
+
+function scrollToHashTarget(hash) {
+  if (!hash) return;
+  let id;
+  try {
+    id = decodeURIComponent(hash.replace(/^#/, ''));
+  } catch {
+    return;
+  }
+  if (!id) return;
+  const target = document.getElementById(id);
+  if (target) target.scrollIntoView({ block: 'start', inline: 'nearest' });
+}
+
+let pendingHash = window.location.hash;
+
+document.addEventListener('click', (event) => {
+  if (event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+      !(event.target instanceof Element)) return;
+
+  const link = event.target.closest('a[href]');
+  if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+
+  const destination = new URL(link.href, window.location.href);
+  if (destination.origin !== window.location.origin || !destination.hash ||
+      destination.pathname !== window.location.pathname) return;
+
+  event.preventDefault();
+  pendingHash = '';
+  scrollToHashTarget(destination.hash);
+  cleanAddressHash();
+});
+
+if (pendingHash) {
+  scrollToHashTarget(pendingHash);
+  cleanAddressHash();
+  // Repite el desplazamiento cuando terminan de cargar las imágenes.
+  window.addEventListener('load', () => {
+    if (pendingHash) scrollToHashTarget(pendingHash);
+  }, { once: true });
+}
+
+window.addEventListener('hashchange', () => {
+  pendingHash = '';
+  scrollToHashTarget(window.location.hash);
+  cleanAddressHash();
+});
+
 // LISTENER DE COPIADO DE IP CORREGIDO
 document.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) return;
