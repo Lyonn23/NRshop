@@ -3,12 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ninjas Rise | Servidor de Minecraft Shinobi &amp; Sandbox en Español</title>
     <meta
       name="description"
-      content="Entra a Ninja's Rise: aventuras, comunidad y una tienda llena de recompensas para Minecraft."
+      content="Únete a Ninjas Rise (Ninja's Rise), el servidor Sandbox de Minecraft Java 1.12.2 inspirado en el mundo shinobi. Clanes, mods, misiones y comunidad en español."
     />
+    <link rel="canonical" href="https://ninjasrise.com/" />
     <meta name="theme-color" content="#11141b" />
-    <title>Ninja's Rise — Tu próxima aventura</title>
+
+    <!-- Open Graph para compartir en Discord, WhatsApp y redes -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ninjas Rise" />
+    <meta property="og:title" content="Ninjas Rise — Servidor de Minecraft Shinobi" />
+    <meta property="og:description" content="Explora nuevos mundos y escribe tu historia shinobi en Ninjas Rise (Minecraft Java 1.12.2)." />
+    <meta property="og:url" content="https://ninjasrise.com/" />
+    <meta property="og:image" content="https://ninjasrise.com/assets/ninja-rise-server-logo.png" />
+
+    <!-- Datos estructurados para vincular "ninjas rise" con ninjasrise.com -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Ninjas Rise",
+        "alternateName": ["Ninja's Rise", "NinjasRise", "Ninjas Rise Minecraft"],
+        "url": "https://ninjasrise.com/"
+      }
+    </script>
+
     <link rel="icon" type="image/png" href="assets/ninja-rise-favicon.png" />
     <link rel="stylesheet" href="css/shared.css" />
     <link rel="stylesheet" href="css/components.css" />
@@ -27,9 +48,9 @@
     </div>
 
     <header class="site-header">
-      <a class="brand" href="#inicio" aria-label="Ninja's Rise, inicio">
-        <img class="brand__logo" src="assets/ninja-rise-wordmark.png" alt="" width="64" height="48" />
-        <span class="brand__name">NINJA'S <b>RISE</b><small>MINECRAFT SERVER</small></span>
+      <a class="brand" href="#inicio" aria-label="Ninjas Rise, inicio">
+        <img class="brand__logo" src="assets/ninja-rise-wordmark.png" alt="Logo de Ninjas Rise" width="64" height="48" />
+        <span class="brand__name">NINJAS <b>RISE</b><small>MINECRAFT SERVER</small></span>
       </a>
 
       <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
@@ -59,12 +80,16 @@
         <div class="hero__glow hero__glow--two" aria-hidden="true"></div>
         <div class="hero__content">
           <div class="eyebrow"><span class="eyebrow__line"></span> TU LEYENDA COMIENZA AQUÍ <span class="eyebrow__line"></span></div>
-          <img class="hero__logo" src="assets/ninja-rise-server-logo.png" alt="Ninja's Rise" width="1637" height="768" />
-          <p class="hero__description">Explora nuevos mundos. Forja tu camino.<br />Haz historia en <strong>Ninja's Rise</strong>.</p>
+          
+          <!-- H1 semántico con el logo dentro para no alterar tu diseño -->
+          <h1 style="margin: 0; font-size: inherit; font-weight: inherit;">
+            <img class="hero__logo" src="assets/ninja-rise-server-logo.png" alt="Ninjas Rise - Servidor de Minecraft Shinobi" width="1637" height="768" />
+          </h1>
+
+          <p class="hero__description">Explora nuevos mundos. Forja tu camino.<br />Haz historia en <strong>Ninjas Rise</strong>.</p>
           <div class="hero__actions">
             <a class="button button--primary" href="https://discord.com/invite/btfUdFeqmn" target="_blank" rel="noopener noreferrer"><img class="discord-glyph" src="assets/discord-icon-white.png" alt="" aria-hidden="true" /><span>UNIRSE A DISCORD</span><span aria-hidden="true">→</span></a>
             <a class="button button--outline" href="https://ninjariseshop.tip4serv.com">IR A LA TIENDA <span aria-hidden="true">↗</span></a>
-            <!-- Se agregó data-copy-server aquí abajo -->
             <button class="button button--outline" type="button" data-copy-server><span class="play-icon" aria-hidden="true">▶</span> COPIAR IP</button>
           </div>
           <div class="hero__meta">
@@ -74,19 +99,14 @@
           </div>
         </div>
 
-        <!-- SECCIÓN DE ILUSTRACIÓN LIMPIA -->
-        <div class="hero-art" aria-label="Ilustración principal de Ninja's Rise">
-          <!-- Montaña de fondo conservada -->
+        <div class="hero-art" aria-label="Ilustración principal de Ninjas Rise">
           <div class="mountain mountain--back"></div>
           <div class="mountain mountain--front"></div>
-
-          <!-- Imagen principal colocada directamente -->
-          <img class="hero-art__image" src="assets/ninja-rise-home-ninjas.png" alt="Ninja's Rise Personajes" />
-
+          <img class="hero-art__image" src="assets/ninja-rise-home-ninjas.png" alt="Personajes shinobi de Ninjas Rise" />
         </div>
       </section>
 
-      <section class="community-strip" id="comunidad" aria-label="Comunidad de Ninja's Rise">
+      <section class="community-strip" id="comunidad" aria-label="Comunidad de Ninjas Rise">
         <div class="community-strip__intro"><span class="section-kicker">UNA COMUNIDAD. MIL AVENTURAS.</span><strong>Tu equipo te espera.</strong></div>
         <div class="community-stat"><span class="community-stat__icon">♟</span><span><b>ENCUENTRA TU CLAN</b><small>Conoce a tu próxima party</small></span></div>
         <div class="community-stat"><span class="community-stat__icon">⚔</span><span><b>PRÓXIMOS EVENTOS</b><small>Descubre actividades del servidor</small></span></div>
@@ -96,7 +116,7 @@
       <section class="wiki-promo section-wrap" id="wiki" aria-labelledby="wiki-promo-title">
         <div class="wiki-promo__art" aria-hidden="true"><span>忍</span><i></i><b></b></div>
         <div class="wiki-promo__content">
-          <span class="section-kicker">GUÍA OFICIAL DE NINJA'S RISE</span>
+          <span class="section-kicker">GUÍA OFICIAL DE NINJAS RISE</span>
           <h2 id="wiki-promo-title">CONOCE EL CAMINO<br /><span>DEL SHINOBI.</span></h2>
           <p>Consulta las normas, aprende a entrar al servidor y descubre las guías de la comunidad.</p>
           <a class="button button--primary" href="wiki.html">ABRIR LA WIKI <span aria-hidden="true">→</span></a>
@@ -109,26 +129,26 @@
         </div>
         <div class="faq-list">
           <details class="faq-item">
-            <summary>¿Qué tipo de servidor es Ninja's Rise?</summary>
-            <p>Ninja's Rise es un servidor SANDBOX inspirado en el universo de Naruto, donde podrás avanzar y escribir tu propia historia y volverte un ninja legendario.</p>
+            <summary>¿Qué tipo de servidor es Ninjas Rise?</summary>
+            <p>Ninjas Rise es un servidor SANDBOX inspirado en el universo shinobi, donde podrás avanzar, escribir tu propia historia y volverte un ninja legendario.</p>
           </details>
           <details class="faq-item">
             <summary>¿Qué versión necesito para jugar?</summary>
-            <p>Ninja's Rise está preparado para Minecraft Java 1.12.2, asegurate de que tu launcher tenga esta versión para poder jugar.</p>
+            <p>Ninjas Rise está preparado para Minecraft Java 1.12.2; asegúrate de que tu launcher tenga esta versión para poder jugar.</p>
           </details>
           <details class="faq-item">
             <summary>¿Necesito descargar mods?</summary>
-            <p>Si, el servidor cuenta con variedad de mods agregados para mejorar la experiencia del usuario a la hora de jugar, en discord está lo que se debe descargar.</p>
+            <p>Sí, el servidor cuenta con una variedad de mods agregados para mejorar la experiencia a la hora de jugar. En nuestro Discord oficial encontrarás el modpack necesario.</p>
           </details>
           <details class="faq-item">
             <summary>¿Tengo que comprar algo para jugar?</summary>
-            <p>Actualmente el servidor se encuentra en fase de desarrollo, aquellos que deseen jugar antes de su lanzamiento oficial pueden adquirir el rango de BETATESTER en la tienda oficial.</p>
+            <p>Actualmente el servidor se encuentra en fase de desarrollo; quienes deseen jugar antes de su lanzamiento oficial pueden adquirir el rango de BETATESTER en la tienda oficial.</p>
           </details>
         </div>
         <a class="faq-store-link" href="tienda.html">CONSULTAR LA TIENDA <span aria-hidden="true">↗</span></a>
       </section>
 
-      <footer class="site-footer"><a class="brand brand--footer" href="#inicio"><img class="brand__logo" src="assets/ninja-rise-wordmark.png" alt="" width="46" height="32" /><span class="brand__name">NINJA'S <b>RISE</b><small>MINECRAFT NETWORK</small></span></a><span>HECHO PARA AVENTUREROS. <span class="footer-dot">✦</span> © 2026 NINJA'S RISE</span><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
+      <footer class="site-footer"><a class="brand brand--footer" href="#inicio"><img class="brand__logo" src="assets/ninja-rise-wordmark.png" alt="Ninjas Rise" width="46" height="32" /><span class="brand__name">NINJAS <b>RISE</b><small>MINECRAFT NETWORK</small></span></a><span>HECHO PARA AVENTUREROS. <span class="footer-dot">✦</span> © 2026 NINJAS RISE</span><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
     </main>
 
     <div class="toast" role="status" aria-live="polite" data-toast></div>
