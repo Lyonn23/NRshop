@@ -332,35 +332,70 @@ body.has-hero-bleed .site-header.is-scrolled {
   font-size: var(--text-body);
 }
 
-/* Fast page transition */
+/* Fast, cinematic page transition */
 .page-transition {
   position: fixed;
   z-index: 1000;
   inset: 0;
   display: grid;
   place-items: center;
-  background: var(--bg);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%, #2c1118 0%, #0d1018 55%, #07090e 100%);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 180ms var(--ease-out), visibility 180ms var(--ease-out);
+  clip-path: circle(0% at 50% 50%);
+  transition: opacity 220ms var(--ease-out), visibility 220ms var(--ease-out), clip-path 340ms var(--ease-out);
 }
-.page-transition.is-visible { opacity: 1; visibility: visible; }
+.page-transition.is-visible {
+  opacity: 1;
+  visibility: visible;
+  clip-path: circle(140% at 50% 50%);
+}
 .page-transition.is-leaving { pointer-events: all; }
 .page-transition__content {
   display: grid;
   justify-items: center;
   gap: 14px;
+  transform: scale(0.92);
+  transition: transform 280ms var(--ease-out);
+}
+.page-transition.is-visible .page-transition__content {
+  transform: scale(1);
 }
 .page-transition__content img {
-  width: min(180px, 50vw);
+  width: min(210px, 54vw);
   height: auto;
   object-fit: contain;
+  filter: drop-shadow(0 0 24px rgba(217, 43, 56, 0.45));
 }
 .page-transition__label {
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
+  color: #f3969c;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.page-transition__bar {
+  width: 110px;
+  height: 3px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgba(255, 107, 116, 0.2);
+}
+.page-transition__bar::after {
+  content: '';
+  display: block;
+  width: 48%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--orange-light);
+  animation: page-loader-slide 720ms var(--ease-in-out) infinite;
+}
+@keyframes page-loader-slide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(240%); }
 }
 body.page-transitioning { overflow: hidden; }
 
@@ -459,7 +494,8 @@ body.page-transitioning { overflow: hidden; }
   .server-address { padding: 0 11px; font-size: 12px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Reduced motion honored on mobile; desktop keeps the site's motion layer active */
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
   html { scroll-behavior: auto !important; }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;

@@ -2,8 +2,12 @@ const toast = document.querySelector('[data-toast]');
 let toastTimeout;
 
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const mobileViewportQuery = window.matchMedia('(max-width: 760px)');
 const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
-const prefersReducedMotion = () => reducedMotionQuery.matches;
+
+/* En escritorio las animaciones del sitio siempre se muestran;
+   en móvil se respeta prefers-reduced-motion: reduce. */
+const shouldReduceMotion = () => reducedMotionQuery.matches && mobileViewportQuery.matches;
 
 function showToast(message) {
   if (!toast) return;
@@ -135,7 +139,7 @@ function scrollToHashTarget(hash) {
     return;
   }
   const target = id ? document.getElementById(id) : null;
-  if (target) target.scrollIntoView({ block: 'start', inline: 'nearest' });
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
 }
 
 document.addEventListener('click', (event) => {
@@ -195,12 +199,12 @@ if (siteHeader) {
 }
 
 /* ------------------------------------------------------------------
-   Transición rápida entre páginas (150ms, sin bloqueo en reduced-motion)
+   Transición cinematográfica al cambiar de pestaña (Inicio/Wiki/Tienda)
    ------------------------------------------------------------------ */
 const pageTransition = document.createElement('div');
 pageTransition.className = 'page-transition';
 pageTransition.setAttribute('aria-hidden', 'true');
-pageTransition.innerHTML = '<div class="page-transition__content"><img src="assets/ninja-rise-wordmark.png" alt="" /><span class="page-transition__label">Ninjas Rise</span></div>';
+pageTransition.innerHTML = '<div class="page-transition__content"><img src="assets/ninja-rise-wordmark.png" alt="" /><span class="page-transition__label">Ninjas Rise</span><span class="page-transition__bar" aria-hidden="true"></span></div>';
 document.body.append(pageTransition);
 let transitionTimer;
 
@@ -211,7 +215,7 @@ window.addEventListener('pageshow', () => {
 });
 
 document.addEventListener('click', (event) => {
-  if (prefersReducedMotion() || event.defaultPrevented || event.button !== 0 ||
+  if (shouldReduceMotion() || event.defaultPrevented || event.button !== 0 ||
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
       !(event.target instanceof Element)) return;
   if (event.target.closest('[data-copy-server]')) return;
@@ -228,28 +232,90 @@ document.addEventListener('click', (event) => {
   const label = pageTransition.querySelector('.page-transition__label');
   if (label) {
     label.textContent = file.startsWith('wiki') ? 'Abriendo la Wiki'
-      : file.startsWith('tienda') ? 'Entrando a la tienda'
-      : 'Volviendo al inicio';
+      : file.startsWith('tienda') ? 'Entrando a la Tienda'
+      : 'Volviendo al Dojo';
   }
 
   event.preventDefault();
   clearTimeout(transitionTimer);
   pageTransition.classList.add('is-visible', 'is-leaving');
   document.body.classList.add('page-transitioning');
-  transitionTimer = setTimeout(() => window.location.assign(destination.href), 150);
+  transitionTimer = setTimeout(() => window.location.assign(destination.href), 280);
 });
 
 /* ------------------------------------------------------------------
-   Scroll Reveals (respeta prefers-reduced-motion)
+   Acordeón FAQ fluido en apertura Y cierre (Web Animations API)
    ------------------------------------------------------------------ */
-if ('IntersectionObserver' in window && !prefersReducedMotion()) {
+document.querySelectorAll('.faq-item').forEach((details) => {
+  const summary = details.querySelector('summary');
+  const body = details.querySelector('.faq-item__body');
+  if (!summary || !body) return;
+
+  let anim = null;
+  let isClosing = false;
+  let isExpanding = false;
+
+  summary.addEventListener('click', (event) => {
+    if (shouldReduceMotion()) return;
+    event.preventDefault();
+
+    if (isClosing || !details.open) {
+      // Abrir suavemente
+      details.open = true;
+      isClosing = false;
+      isExpanding = true;
+      if (anim) anim.cancel();
+
+      body.style.overflow = 'hidden';
+      const targetHeight = body.scrollHeight;
+      anim = body.animate(
+        [
+          { height: '0px', opacity: 0, transform: 'translateY(-6px)' },
+          { height: `${targetHeight}px`, opacity: 1, transform: 'translateY(0)' },
+        ],
+        { duration: 290, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+      );
+      anim.onfinish = () => {
+        body.style.overflow = '';
+        isExpanding = false;
+        anim = null;
+      };
+    } else if (isExpanding || details.open) {
+      // Cerrar suavemente antes de quitar [open]
+      isExpanding = false;
+      isClosing = true;
+      if (anim) anim.cancel();
+
+      body.style.overflow = 'hidden';
+      const currentHeight = body.offsetHeight;
+      anim = body.animate(
+        [
+          { height: `${currentHeight}px`, opacity: 1, transform: 'translateY(0)' },
+          { height: '0px', opacity: 0, transform: 'translateY(-4px)' },
+        ],
+        { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+      );
+      anim.onfinish = () => {
+        details.open = false;
+        body.style.overflow = '';
+        isClosing = false;
+        anim = null;
+      };
+    }
+  });
+});
+
+/* ------------------------------------------------------------------
+   Scroll Reveals (escritorio siempre activo; móvil respeta reduced-motion)
+   ------------------------------------------------------------------ */
+if ('IntersectionObserver' in window && !shouldReduceMotion()) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('is-in-view');
       observer.unobserve(entry.target);
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -28px 0px' });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
   document.body.classList.add('has-motion');
   document.querySelectorAll('[data-motion="reveal"], [data-motion="clip"]').forEach((el) => {
@@ -262,7 +328,7 @@ if ('IntersectionObserver' in window && !prefersReducedMotion()) {
    ------------------------------------------------------------------ */
 const heroSection = document.querySelector('.hero');
 const parallaxLayers = [...document.querySelectorAll('[data-parallax-depth]')];
-if (heroSection && parallaxLayers.length && !prefersReducedMotion()) {
+if (heroSection && parallaxLayers.length && !shouldReduceMotion()) {
   let targetX = 0;
   let targetY = 0;
   let currentX = 0;
@@ -277,8 +343,8 @@ if (heroSection && parallaxLayers.length && !prefersReducedMotion()) {
 
     for (const layer of parallaxLayers) {
       const depth = parseFloat(layer.dataset.parallaxDepth || '0');
-      const px = currentX * depth * 30;
-      const py = currentY * depth * 20 + scrollOffset * depth * 64;
+      const px = currentX * depth * 32;
+      const py = currentY * depth * 22 + scrollOffset * depth * 72;
       layer.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0)`;
     }
 
@@ -316,7 +382,7 @@ if (heroSection && parallaxLayers.length && !prefersReducedMotion()) {
    Canvas ligero de brasas shinobi (se pausa fuera de pantalla)
    ------------------------------------------------------------------ */
 const embersCanvas = document.querySelector('[data-embers-canvas]');
-if (embersCanvas instanceof HTMLCanvasElement && !prefersReducedMotion()) {
+if (embersCanvas instanceof HTMLCanvasElement && !shouldReduceMotion()) {
   const ctx = embersCanvas.getContext('2d');
   if (ctx) {
     let width = 0;
@@ -337,14 +403,14 @@ if (embersCanvas instanceof HTMLCanvasElement && !prefersReducedMotion()) {
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    const count = window.innerWidth < 760 ? 14 : 26;
+    const count = window.innerWidth < 760 ? 16 : 32;
     const particles = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: 1.1 + Math.random() * 2,
-      vy: 0.25 + Math.random() * 0.55,
-      vx: (Math.random() - 0.5) * 0.26,
-      alpha: 0.22 + Math.random() * 0.52,
+      r: 1.2 + Math.random() * 2.2,
+      vy: 0.3 + Math.random() * 0.65,
+      vx: (Math.random() - 0.5) * 0.3,
+      alpha: 0.25 + Math.random() * 0.55,
       phase: Math.random() * Math.PI * 2,
     }));
 
@@ -353,8 +419,8 @@ if (embersCanvas instanceof HTMLCanvasElement && !prefersReducedMotion()) {
       ctx.clearRect(0, 0, width, height);
       for (const p of particles) {
         p.y -= p.vy;
-        p.phase += 0.025;
-        p.x += p.vx + Math.sin(p.phase) * 0.18;
+        p.phase += 0.028;
+        p.x += p.vx + Math.sin(p.phase) * 0.22;
         if (p.y < -12) {
           p.y = height + 10;
           p.x = Math.random() * width;
@@ -362,7 +428,7 @@ if (embersCanvas instanceof HTMLCanvasElement && !prefersReducedMotion()) {
         const glow = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 110, 120, ${glow.toFixed(3)})`;
+        ctx.fillStyle = `rgba(255, 112, 122, ${glow.toFixed(3)})`;
         ctx.fill();
       }
       frame = requestAnimationFrame(tick);
@@ -384,12 +450,41 @@ if (embersCanvas instanceof HTMLCanvasElement && !prefersReducedMotion()) {
 }
 
 /* ------------------------------------------------------------------
-   Pilares Interactivos "El Mundo Shinobi"
+   Pilares Interactivos "El Mundo Shinobi" con símbolos de Naruto (SVG)
    ------------------------------------------------------------------ */
+const NARUTO_EMBLEMS = {
+  // Símbolo de Konoha (Hoja espiral)
+  clanes: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M98 76H32c-12 0-20-10-20-22 0-16 14-28 30-28 18 0 32 14 32 30 0 13-10 22-22 22-10 0-17-7-17-16 0-7 6-12 13-12 6 0 10 4 10 9"/>
+    <path d="M18 88L8 102"/>
+    <path d="M74 36L104 20L88 52"/>
+  </svg>`,
+  // Sharingan de 3 Tomoe
+  jutsus: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="60" cy="60" r="46"/>
+    <circle cx="60" cy="60" r="28" stroke-opacity="0.7"/>
+    <circle cx="60" cy="60" r="9" fill="currentColor"/>
+    <circle cx="60" cy="32" r="6" fill="currentColor"/>
+    <path d="M60 26c6 0 10 4 9 10" stroke-width="3.5"/>
+    <circle cx="84" cy="74" r="6" fill="currentColor"/>
+    <path d="M89 77c-3 5-9 6-13 3" stroke-width="3.5"/>
+    <circle cx="36" cy="74" r="6" fill="currentColor"/>
+    <path d="M31 71c-2-6 1-11 6-13" stroke-width="3.5"/>
+  </svg>`,
+  // Espiral Uzumaki
+  misiones: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round">
+    <path d="M60 60c0-6 6-10 11-8 8 3 10 13 6 20-6 11-21 13-31 6-14-9-17-29-7-42 12-17 37-20 53-7 19 15 21 44 5 63"/>
+  </svg>`,
+  // Shuriken Shinobi de 4 puntas
+  eventos: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 10 L74 46 L110 60 L74 74 L60 110 L46 74 L10 60 L46 46 Z"/>
+    <circle cx="60" cy="60" r="10"/>
+  </svg>`,
+};
+
 const PILLAR_DATA = {
   clanes: {
-    kanji: '絆',
-    caption: 'Clanes · Alianzas · Territorio',
+    caption: 'Clanes · Alianzas · Aldea',
     heading: 'Forma tu clan y conquista el servidor',
     text: 'Reúne a tu party en Discord, coordina estrategias y construye el nombre de tu clan. En Ninjas Rise las alianzas y rivalidades mueven la historia de cada temporada.',
     list: [
@@ -399,8 +494,7 @@ const PILLAR_DATA = {
     ],
   },
   jutsus: {
-    kanji: '術',
-    caption: 'Modpack 1.12.2 · Jutsus · Combate',
+    caption: 'Modpack 1.12.2 · Jutsus · Sharingan',
     heading: 'Domina jutsus y combate con modpack propio',
     text: 'El servidor funciona en Minecraft Java 1.12.2 con una selección curada de mods para ofrecer habilidades shinobi, armamento temático y duelos con ritmo.',
     list: [
@@ -410,8 +504,7 @@ const PILLAR_DATA = {
     ],
   },
   misiones: {
-    kanji: '道',
-    caption: 'Sandbox libre · Exploración · Progresión',
+    caption: 'Sandbox libre · Exploración · Camino Shinobi',
     heading: 'Avanza a tu ritmo en un mundo Sandbox',
     text: 'Sin caminos rígidos: decide cómo entrenar, qué alianzas formar y qué objetivos perseguir para escalar desde aprendiz hasta ninja legendario.',
     list: [
@@ -421,7 +514,6 @@ const PILLAR_DATA = {
     ],
   },
   eventos: {
-    kanji: '戦',
     caption: 'Torneos · Beta abierta · Comunidad en español',
     heading: 'Participa en eventos y torneos de comunidad',
     text: 'La comunidad en español es el corazón del dojo. Organizamos actividades, pruebas de beta y enfrentamientos anunciados directamente en Discord.',
@@ -437,7 +529,7 @@ const tabsContainer = document.querySelector('[data-pillar-tabs]');
 const pillarStage = document.querySelector('[data-pillar-stage]');
 if (tabsContainer && pillarStage) {
   const buttons = [...tabsContainer.querySelectorAll('[data-pillar-btn]')];
-  const kanjiEl = pillarStage.querySelector('[data-pillar-kanji]');
+  const emblemEl = pillarStage.querySelector('[data-pillar-emblem]');
   const captionEl = pillarStage.querySelector('[data-pillar-caption]');
   const headingEl = pillarStage.querySelector('[data-pillar-heading]');
   const textEl = pillarStage.querySelector('[data-pillar-text]');
@@ -458,13 +550,13 @@ if (tabsContainer && pillarStage) {
     pillarStage.classList.add('is-switching');
     switchTimer = setTimeout(() => {
       pillarStage.dataset.theme = key;
-      if (kanjiEl) kanjiEl.textContent = data.kanji;
+      if (emblemEl && NARUTO_EMBLEMS[key]) emblemEl.innerHTML = NARUTO_EMBLEMS[key];
       if (captionEl) captionEl.textContent = data.caption;
       if (headingEl) headingEl.textContent = data.heading;
       if (textEl) textEl.textContent = data.text;
       if (listEl) listEl.innerHTML = data.list.map((item) => `<li>${item}</li>`).join('');
       pillarStage.classList.remove('is-switching');
-    }, prefersReducedMotion() ? 0 : 140);
+    }, shouldReduceMotion() ? 0 : 170);
   };
 
   buttons.forEach((btn, idx) => {

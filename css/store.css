@@ -12,10 +12,11 @@
 
 .store-hero__mark {
   display: block;
-  width: min(230px, 65%);
+  width: min(460px, 95%);
   height: auto;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   object-fit: contain;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.55));
 }
 
 .store-hero__content h1 {
