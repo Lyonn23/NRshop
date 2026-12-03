@@ -138,8 +138,9 @@
 
 .shinobi-marquee__track {
   display: flex;
+  flex-wrap: nowrap;
   width: max-content;
-  animation: marquee-scroll 28s linear infinite;
+  animation: marquee-scroll 34s linear infinite;
   will-change: transform;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -147,9 +148,11 @@
 }
 .shinobi-marquee__group {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 28px;
   padding-right: 28px;
+  white-space: nowrap;
   font-size: 14px;
   font-weight: 500;
   color: #cbc5ce;

@@ -108,8 +108,11 @@ function applySiteMedia() {
   const homeCharacters = document.querySelector('.hero-characters__img');
   if (homeCharacters && media.homeBanner) homeCharacters.src = imageSource(media.homeBanner);
 
-  const worldBg = document.querySelector('.world-canvas__img, .store-hero__bg');
-  if (worldBg && media.worldBg) worldBg.src = imageSource(media.worldBg);
+  const storeWorldBg = document.querySelector('.store-hero__bg');
+  if (storeWorldBg && media.worldBg) storeWorldBg.src = imageSource(media.worldBg);
+
+  const defaultPillarImg = document.querySelector('[data-pillar-img]');
+  if (defaultPillarImg && media.pillarClanes) defaultPillarImg.src = imageSource(media.pillarClanes);
 
   const wikiMark = document.querySelector('.wiki-band__mark');
   if (wikiMark && media.wikiPromo) wikiMark.src = imageSource(media.wikiPromo);
@@ -453,11 +456,10 @@ if (embersCanvas instanceof HTMLCanvasElement && !shouldReduceMotion()) {
    Pilares Interactivos "El Mundo Shinobi" con símbolos de Naruto (SVG)
    ------------------------------------------------------------------ */
 const NARUTO_EMBLEMS = {
-  // Símbolo de Konoha (Hoja espiral)
-  clanes: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M98 76H32c-12 0-20-10-20-22 0-16 14-28 30-28 18 0 32 14 32 30 0 13-10 22-22 22-10 0-17-7-17-16 0-7 6-12 13-12 6 0 10 4 10 9"/>
-    <path d="M18 88L8 102"/>
-    <path d="M74 36L104 20L88 52"/>
+  // Símbolo oficial de Konoha (Hoja espiral fiel a la referencia)
+  clanes: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58 64 C58 56 66 53 71 58 C78 65 73 79 61 81 C46 84 34 71 36 55 C38 36 56 26 74 33 C82 36 88 41 92 46 L106 32" />
+    <path d="M61 81 H16 L36 55" />
   </svg>`,
   // Sharingan de 3 Tomoe
   jutsus: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
@@ -471,9 +473,12 @@ const NARUTO_EMBLEMS = {
     <circle cx="36" cy="74" r="6" fill="currentColor"/>
     <path d="M31 71c-2-6 1-11 6-13" stroke-width="3.5"/>
   </svg>`,
-  // Espiral Uzumaki
-  misiones: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round">
-    <path d="M60 60c0-6 6-10 11-8 8 3 10 13 6 20-6 11-21 13-31 6-14-9-17-29-7-42 12-17 37-20 53-7 19 15 21 44 5 63"/>
+  // Kunai Shinobi
+  misiones: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M98 22 L62 34 L46 60 L60 74 L86 58 Z"/>
+    <line x1="98" y1="22" x2="53" y2="67" stroke-opacity="0.75"/>
+    <line x1="53" y1="67" x2="34" y2="86" stroke-width="6"/>
+    <circle cx="25" cy="95" r="10"/>
   </svg>`,
   // Shuriken Shinobi de 4 puntas
   eventos: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
@@ -484,6 +489,9 @@ const NARUTO_EMBLEMS = {
 
 const PILLAR_DATA = {
   clanes: {
+    imageKey: 'pillarClanes',
+    fallbackImage: 'assets/ninja-rise-clanes.jpg',
+    alt: 'Clanes y shinobis en Ninjas Rise',
     caption: 'Clanes · Alianzas · Aldea',
     heading: 'Forma tu clan y conquista el servidor',
     text: 'Reúne a tu party en Discord, coordina estrategias y construye el nombre de tu clan. En Ninjas Rise las alianzas y rivalidades mueven la historia de cada temporada.',
@@ -494,6 +502,9 @@ const PILLAR_DATA = {
     ],
   },
   jutsus: {
+    imageKey: 'pillarJutsus',
+    fallbackImage: 'assets/ninja-rise-jutsus.jpg',
+    alt: 'Shinobi canalizando un jutsu en Ninjas Rise',
     caption: 'Modpack 1.12.2 · Jutsus · Sharingan',
     heading: 'Domina jutsus y combate con modpack propio',
     text: 'El servidor funciona en Minecraft Java 1.12.2 con una selección curada de mods para ofrecer habilidades shinobi, armamento temático y duelos con ritmo.',
@@ -504,6 +515,9 @@ const PILLAR_DATA = {
     ],
   },
   misiones: {
+    imageKey: 'pillarMundo',
+    fallbackImage: 'assets/ninja-rise-mundo.png',
+    alt: 'Escuadra shinobi contemplando el mundo de Ninjas Rise',
     caption: 'Sandbox libre · Exploración · Camino Shinobi',
     heading: 'Avanza a tu ritmo en un mundo Sandbox',
     text: 'Sin caminos rígidos: decide cómo entrenar, qué alianzas formar y qué objetivos perseguir para escalar desde aprendiz hasta ninja legendario.',
@@ -514,6 +528,9 @@ const PILLAR_DATA = {
     ],
   },
   eventos: {
+    imageKey: 'pillarEventos',
+    fallbackImage: 'assets/ninja-rise-eventos.jpg',
+    alt: 'Combate shinobi en eventos y torneos de Ninjas Rise',
     caption: 'Torneos · Beta abierta · Comunidad en español',
     heading: 'Participa en eventos y torneos de comunidad',
     text: 'La comunidad en español es el corazón del dojo. Organizamos actividades, pruebas de beta y enfrentamientos anunciados directamente en Discord.',
@@ -529,11 +546,24 @@ const tabsContainer = document.querySelector('[data-pillar-tabs]');
 const pillarStage = document.querySelector('[data-pillar-stage]');
 if (tabsContainer && pillarStage) {
   const buttons = [...tabsContainer.querySelectorAll('[data-pillar-btn]')];
+  const imgEl = pillarStage.querySelector('[data-pillar-img]');
   const emblemEl = pillarStage.querySelector('[data-pillar-emblem]');
   const captionEl = pillarStage.querySelector('[data-pillar-caption]');
   const headingEl = pillarStage.querySelector('[data-pillar-heading]');
   const textEl = pillarStage.querySelector('[data-pillar-text]');
   const listEl = pillarStage.querySelector('[data-pillar-list]');
+
+  const resolvePillarSrc = (data) => {
+    const media = window.NINJA_RISE_MEDIA || {};
+    const raw = media[data.imageKey] || data.fallbackImage;
+    return raw ? new URL(raw, window.location.href).href : '';
+  };
+
+  // Precarga silenciosa de las 4 escenas para cambios instantáneos sin parpadeo
+  Object.values(PILLAR_DATA).forEach((item) => {
+    const preload = new Image();
+    preload.src = resolvePillarSrc(item);
+  });
 
   let switchTimer;
   const selectPillar = (key, btn) => {
@@ -550,6 +580,10 @@ if (tabsContainer && pillarStage) {
     pillarStage.classList.add('is-switching');
     switchTimer = setTimeout(() => {
       pillarStage.dataset.theme = key;
+      if (imgEl) {
+        imgEl.src = resolvePillarSrc(data);
+        imgEl.alt = data.alt;
+      }
       if (emblemEl && NARUTO_EMBLEMS[key]) emblemEl.innerHTML = NARUTO_EMBLEMS[key];
       if (captionEl) captionEl.textContent = data.caption;
       if (headingEl) headingEl.textContent = data.heading;
