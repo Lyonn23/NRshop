@@ -78,11 +78,6 @@
   object-fit: cover;
   display: block;
 }
-.store-hero__overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(9, 11, 16, 0.1) 0%, rgba(9, 11, 16, 0.56) 100%);
-}
 
 /* Editorial 3-column guarantees without heavy boxes */
 .store-guarantees {

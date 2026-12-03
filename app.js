@@ -453,40 +453,8 @@ if (embersCanvas instanceof HTMLCanvasElement && !shouldReduceMotion()) {
 }
 
 /* ------------------------------------------------------------------
-   Pilares Interactivos "El Mundo Shinobi" con símbolos de Naruto (SVG)
+   Pilares Interactivos "El Mundo Shinobi"
    ------------------------------------------------------------------ */
-const NARUTO_EMBLEMS = {
-  // Símbolo oficial de Konoha (Hoja espiral fiel a la referencia)
-  clanes: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M58 64 C58 56 66 53 71 58 C78 65 73 79 61 81 C46 84 34 71 36 55 C38 36 56 26 74 33 C82 36 88 41 92 46 L106 32" />
-    <path d="M61 81 H16 L36 55" />
-  </svg>`,
-  // Sharingan de 3 Tomoe
-  jutsus: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="60" cy="60" r="46"/>
-    <circle cx="60" cy="60" r="28" stroke-opacity="0.7"/>
-    <circle cx="60" cy="60" r="9" fill="currentColor"/>
-    <circle cx="60" cy="32" r="6" fill="currentColor"/>
-    <path d="M60 26c6 0 10 4 9 10" stroke-width="3.5"/>
-    <circle cx="84" cy="74" r="6" fill="currentColor"/>
-    <path d="M89 77c-3 5-9 6-13 3" stroke-width="3.5"/>
-    <circle cx="36" cy="74" r="6" fill="currentColor"/>
-    <path d="M31 71c-2-6 1-11 6-13" stroke-width="3.5"/>
-  </svg>`,
-  // Kunai Shinobi
-  misiones: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M98 22 L62 34 L46 60 L60 74 L86 58 Z"/>
-    <line x1="98" y1="22" x2="53" y2="67" stroke-opacity="0.75"/>
-    <line x1="53" y1="67" x2="34" y2="86" stroke-width="6"/>
-    <circle cx="25" cy="95" r="10"/>
-  </svg>`,
-  // Shuriken Shinobi de 4 puntas
-  eventos: `<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M60 10 L74 46 L110 60 L74 74 L60 110 L46 74 L10 60 L46 46 Z"/>
-    <circle cx="60" cy="60" r="10"/>
-  </svg>`,
-};
-
 const PILLAR_DATA = {
   clanes: {
     imageKey: 'pillarClanes',
@@ -547,7 +515,6 @@ const pillarStage = document.querySelector('[data-pillar-stage]');
 if (tabsContainer && pillarStage) {
   const buttons = [...tabsContainer.querySelectorAll('[data-pillar-btn]')];
   const imgEl = pillarStage.querySelector('[data-pillar-img]');
-  const emblemEl = pillarStage.querySelector('[data-pillar-emblem]');
   const captionEl = pillarStage.querySelector('[data-pillar-caption]');
   const headingEl = pillarStage.querySelector('[data-pillar-heading]');
   const textEl = pillarStage.querySelector('[data-pillar-text]');
@@ -584,7 +551,6 @@ if (tabsContainer && pillarStage) {
         imgEl.src = resolvePillarSrc(data);
         imgEl.alt = data.alt;
       }
-      if (emblemEl && NARUTO_EMBLEMS[key]) emblemEl.innerHTML = NARUTO_EMBLEMS[key];
       if (captionEl) captionEl.textContent = data.caption;
       if (headingEl) headingEl.textContent = data.heading;
       if (textEl) textEl.textContent = data.text;
