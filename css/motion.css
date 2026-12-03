@@ -1,12 +1,9 @@
-/* ==========================================================
-   CAPA DE MOVIMIENTO PARA ESCRITORIO
-   Se activa a partir de 761px. En móvil no cambia nada.
-   ========================================================== */
+
 .scroll-progress { display: none; }
 
 @media (min-width: 761px) {
 
-  /* ---------- Barra de progreso superior ---------- */
+
   .scroll-progress {
     position: fixed;
     z-index: 60;
@@ -22,7 +19,7 @@
   }
   .scroll-progress { display: block; }
 
-  /* ---------- Entrada del hero ---------- */
+
   .desktop-motion .hero__content[data-motion="reveal"] {
     opacity: 1;
     transform: none;
@@ -50,7 +47,7 @@
       hero-art-float 9s 1.8s ease-in-out infinite alternate;
   }
 
-  /* ---------- Parallax suave con el puntero ---------- */
+  
   .hero-art {
     transform: translate3d(var(--hero-art-x, 0px), var(--hero-art-y, 0px), 0);
     transition: transform .45s cubic-bezier(.2, .75, .25, 1);
@@ -67,7 +64,7 @@
   }
   .desktop-motion .eyebrow__line { animation: line-grow .7s .5s cubic-bezier(.16, 1, .3, 1) both; }
 
-  /* Barrido de luz que recorre el hero cada pocos segundos. */
+ 
   .hero::after {
     content: '';
     position: absolute;
@@ -79,7 +76,7 @@
     animation: hero-sheen 10s ease-in-out infinite;
   }
 
-  /* ---------- Aparición de secciones y tarjetas ---------- */
+
   .has-motion main > section[data-motion="reveal"] {
     transform: translateY(46px) scale(.995);
     transition-duration: 1s;
@@ -103,7 +100,7 @@
   .has-motion .hosted-store-benefits article:nth-child(3) { transition-delay: .12s; }
   .has-motion .faq-item:nth-child(4) { transition-delay: .18s; }
 
-  /* ---------- Títulos con subrayado animado y acento luminoso ---------- */
+ 
   .section-heading h2 { position: relative; }
   .section-heading h2::after {
     content: '';
@@ -119,7 +116,7 @@
   .section-heading h2 span,
   .wiki-promo__content h2 span { animation: accent-glow 4.5s ease-in-out infinite alternate; }
 
-  /* ---------- Luz que sigue al cursor ---------- */
+ 
   .mode-card,
   .hosted-store-card,
   .hosted-store-benefits article,
@@ -149,7 +146,7 @@
   .faq-item:hover::after,
   .community-strip:hover::after { opacity: 1; }
 
-  /* ---------- Tarjetas: elevación y zoom del arte ---------- */
+ 
   .mode-card,
   .hosted-store-card,
   .hosted-store-benefits article,
@@ -164,15 +161,14 @@
     border-color: #8e3640;
     box-shadow: 0 22px 48px #0006;
   }
-  /* El reveal deja transform en translateY(0); esta regla recupera
-     la elevación al pasar el cursor una vez visible la tarjeta. */
+
   .desktop-motion .mode-card.is-in-view:hover,
   .desktop-motion .hosted-store-card.is-in-view:hover,
   .desktop-motion .hosted-store-benefits article.is-in-view:hover,
   .desktop-motion .wiki-promo.is-in-view:hover {
     transform: translateY(-5px);
   }
-  /* Borde que respira suavemente en las tarjetas grandes. */
+
   .wiki-promo::before,
   .hosted-store-card::before {
     content: '';
@@ -193,7 +189,7 @@
     filter: saturate(1.08) brightness(1.04);
   }
 
-  /* ---------- Botones con brillo al pasar el cursor ---------- */
+
   .button,
   .discord-button,
   .community-join { position: relative; overflow: hidden; }
@@ -215,7 +211,7 @@
   .discord-button:hover::after,
   .community-join:hover::after { left: 118%; }
 
-  /* Resplandor permanente del botón principal del hero. */
+
   .hero__actions .button--primary { animation: cta-pulse 3.8s ease-in-out infinite; }
 
   /* ---------- Comunidad ---------- */
@@ -239,7 +235,7 @@
     box-shadow: 0 0 18px #d12a3240;
   }
 
-  /* ---------- Preguntas frecuentes ---------- */
+ 
   .faq-item { transition: border-color .3s ease, box-shadow .3s ease; }
   .faq-item:hover { border-color: #6e323b; box-shadow: 0 12px 28px #0005; }
   .faq-item[open] { box-shadow: 0 14px 32px #0005; }
@@ -247,7 +243,7 @@
   .faq-item summary:hover { background: #1e161b; }
   .faq-item[open] p { animation: faq-content-in .38s cubic-bezier(.16, 1, .3, 1) both; }
 
-  /* ---------- Wiki ---------- */
+
   .wiki-topic h2 { position: relative; transition: color .25s ease; }
   .wiki-topic h2::before {
     content: '';
