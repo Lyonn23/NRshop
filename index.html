@@ -6,12 +6,11 @@
     <title>Ninjas Rise | Servidor de Minecraft Shinobi &amp; Sandbox en Español</title>
     <meta
       name="description"
-      content="Únete a Ninjas Rise (Ninja's Rise), el servidor Sandbox de Minecraft Java 1.12.2 inspirado en el mundo shinobi. Clanes, mods, misiones y comunidad en español."
+      content="Únete a Ninjas Rise, el servidor Sandbox de Minecraft Java 1.12.2 inspirado en el mundo shinobi. Clanes, mods, misiones y comunidad en español."
     />
     <link rel="canonical" href="https://ninjasrise.com/" />
-    <meta name="theme-color" content="#11141b" />
+    <meta name="theme-color" content="#0c0e14" />
 
-    <!-- Open Graph para compartir en Discord, WhatsApp y redes -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ninjas Rise" />
     <meta property="og:title" content="Ninjas Rise — Servidor de Minecraft Shinobi" />
@@ -19,16 +18,22 @@
     <meta property="og:url" content="https://ninjasrise.com/" />
     <meta property="og:image" content="https://ninjasrise.com/assets/ninja-rise-server-logo.png" />
 
-    <!-- Datos estructurados para vincular "ninjas rise" con ninjasrise.com -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "Ninjas Rise",
-        "alternateName": ["Ninja's Rise", "NinjasRise", "Ninjas Rise Minecraft", "Ninjas Rise", "Ninja's Rise mc"],
+        "alternateName": ["Ninja's Rise", "NinjasRise", "Ninjas Rise Minecraft"],
         "url": "https://ninjasrise.com/"
       }
     </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
     <link rel="icon" type="image/png" href="assets/ninja-rise-favicon.png" />
     <link rel="stylesheet" href="css/shared.css" />
@@ -40,16 +45,17 @@
   </head>
   <body>
     <div class="announcement">
-      <span class="announcement__spark">✦</span>
-      BETA ABIERTA
+      <span class="announcement__badge">BETA ABIERTA</span>
       <span class="announcement__divider">/</span>
-      <a href="tienda.html">Descubre las novedades <span aria-hidden="true">↗</span></a>
-      <span class="announcement__spark">✦</span>
+      <a href="tienda.html">
+        <span>Descubre el acceso Betatester y novedades</span>
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
     </div>
 
     <header class="site-header">
       <a class="brand" href="#inicio" aria-label="Ninjas Rise, inicio">
-        <img class="brand__logo" src="assets/ninja-rise-wordmark.png" alt="Logo de Ninjas Rise" width="64" height="48" />
+        <img class="brand__logo" src="assets/ninja-rise-wordmark.png" alt="Logo de Ninjas Rise" width="58" height="44" />
         <span class="brand__name">NINJAS <b>RISE</b><small>MINECRAFT SERVER</small></span>
       </a>
 
@@ -59,96 +65,335 @@
 
       <nav class="main-nav" aria-label="Navegación principal">
         <a class="main-nav__link is-active" href="#inicio">Inicio</a>
-        <a class="main-nav__link" href="#wiki">Wiki</a>
+        <a class="main-nav__link" href="#mundo">El Mundo</a>
+        <a class="main-nav__link" href="wiki.html">Wiki</a>
         <a class="main-nav__link" href="tienda.html">Tienda</a>
       </nav>
 
       <div class="header-actions">
-        <a class="discord-button" href="https://discord.com/invite/btfUdFeqmn" target="_blank" rel="noopener noreferrer"><img class="discord-glyph" src="assets/discord-icon-white.png" alt="" aria-hidden="true" /><span>Discord</span></a>
+        <a class="discord-button" href="https://discord.com/invite/btfUdFeqmn" target="_blank" rel="noopener noreferrer">
+          <img class="discord-glyph" src="assets/discord-icon-white.png" alt="" aria-hidden="true" width="20" height="20" />
+          <span>Discord</span>
+        </a>
         <button class="server-address" type="button" data-copy-server>
-          <span class="server-address__dot"></span>
-          <span class="server-address__copy"><strong>IP DEL SERVIDOR</strong><small>play.ninjasrise.net</small></span>
-          <span class="server-address__arrow" aria-hidden="true">↗</span>
+          <span class="server-address__dot" aria-hidden="true"></span>
+          <span class="server-address__copy">
+            <strong>IP DEL SERVIDOR</strong>
+            <small>play.ninjasrise.net</small>
+          </span>
+          <svg class="icon-svg server-address__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
         </button>
       </div>
     </header>
 
     <main>
+      <!-- HERO DIMENSIONAL EN CAPAS -->
       <section class="hero" id="inicio">
-        <div class="hero__grid" aria-hidden="true"></div>
-        <div class="hero__glow hero__glow--one" aria-hidden="true"></div>
-        <div class="hero__glow hero__glow--two" aria-hidden="true"></div>
-        <div class="hero__content">
-          <div class="eyebrow"><span class="eyebrow__line"></span> TU LEYENDA COMIENZA AQUÍ <span class="eyebrow__line"></span></div>
-          
-          <!-- H1 semántico con el logo dentro para no alterar tu diseño -->
-          <h1 style="margin: 0; font-size: inherit; font-weight: inherit;">
-            <img class="hero__logo" src="assets/ninja-rise-server-logo.png" alt="Ninjas Rise - Servidor de Minecraft Shinobi" width="1637" height="768" />
-          </h1>
-
-          <p class="hero__description">Explora nuevos mundos. Forja tu camino.<br />Haz historia en <strong>Ninjas Rise</strong>.</p>
-          <div class="hero__actions">
-            <a class="button button--primary" href="https://discord.com/invite/btfUdFeqmn" target="_blank" rel="noopener noreferrer"><img class="discord-glyph" src="assets/discord-icon-white.png" alt="" aria-hidden="true" /><span>UNIRSE A DISCORD</span><span aria-hidden="true">→</span></a>
-            <a class="button button--outline" href="https://ninjariseshop.tip4serv.com">IR A LA TIENDA <span aria-hidden="true">↗</span></a>
-            <button class="button button--outline" type="button" data-copy-server><span class="play-icon" aria-hidden="true">▶</span> COPIAR IP</button>
-          </div>
-          <div class="hero__meta">
-            <span><i class="status-dot status-dot--pending"></i> SERVIDOR EN PREPARACIÓN</span>
-            <span class="hero__meta-divider"></span>
-            <span>JAVA · VERSIÓN 1.12.2</span>
-          </div>
+        <div class="hero__backdrop" aria-hidden="true">
+          <div class="hero__moon" data-parallax-depth="0.18"></div>
+          <div class="hero__glow hero__glow--one" data-parallax-depth="0.28"></div>
+          <div class="hero__glow hero__glow--two" data-parallax-depth="-0.22"></div>
+          <canvas class="hero__embers" data-embers-canvas></canvas>
+          <div class="hero__kanji" data-parallax-depth="0.45">忍</div>
         </div>
 
-        <div class="hero-art" aria-label="Ilustración principal de Ninjas Rise">
-          <div class="mountain mountain--back"></div>
-          <div class="mountain mountain--front"></div>
-          <img class="hero-art__image" src="assets/ninja-rise-home-ninjas.png" alt="Personajes shinobi de Ninjas Rise" />
+        <div class="hero__inner section-wrap">
+          <div class="hero__content">
+            <div class="hero__status-pill">
+              <i class="status-dot status-dot--pending" aria-hidden="true"></i>
+              <span>SERVIDOR EN PREPARACIÓN · JAVA 1.12.2</span>
+            </div>
+
+            <h1 class="hero__title">
+              <img
+                class="hero__logo"
+                src="assets/ninja-rise-server-logo.png"
+                alt="Ninjas Rise - Servidor de Minecraft Shinobi"
+                width="1637"
+                height="768"
+                fetchpriority="high"
+              />
+            </h1>
+
+            <p class="hero__description">
+              Explora un mundo <strong>Sandbox Shinobi</strong> con modpack propio.
+              Forja tu clan, domina jutsus y escribe tu leyenda junto a la comunidad en español.
+            </p>
+
+            <div class="hero__actions">
+              <a class="button button--primary" href="https://discord.com/invite/btfUdFeqmn" target="_blank" rel="noopener noreferrer">
+                <img class="discord-glyph" src="assets/discord-icon-white.png" alt="" aria-hidden="true" width="20" height="20" />
+                <span>UNIRSE A DISCORD</span>
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+
+              <button class="button button--outline button--copy" type="button" data-copy-server data-copy-morph>
+                <span class="button__label">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  <span>COPIAR IP</span>
+                </span>
+              </button>
+
+              <a class="button button--ghost" href="tienda.html">
+                <span>TIENDA</span>
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </div>
+
+            <div class="hero__facts">
+              <span><strong>play.ninjasrise.net</strong></span>
+              <span class="hero__fact-sep" aria-hidden="true"></span>
+              <span>MODPACK EN DISCORD</span>
+              <span class="hero__fact-sep" aria-hidden="true"></span>
+              <span>ACCESO BETATESTER DISPONIBLE</span>
+            </div>
+          </div>
+
+          <div class="hero-art" data-parallax-depth="-0.55" aria-label="Personajes shinobi de Ninjas Rise">
+            <img
+              class="hero-art__image"
+              src="assets/ninja-rise-home-ninjas.png"
+              alt="Personajes shinobi de Ninjas Rise"
+              width="1200"
+              height="900"
+            />
+          </div>
         </div>
       </section>
 
-      <section class="community-strip" id="comunidad" aria-label="Comunidad de Ninjas Rise">
-        <div class="community-strip__intro"><span class="section-kicker">UNA COMUNIDAD. MIL AVENTURAS.</span><strong>Tu equipo te espera.</strong></div>
-        <div class="community-stat"><span class="community-stat__icon">♟</span><span><b>ENCUENTRA TU CLAN</b><small>Conoce a tu próxima party</small></span></div>
-        <div class="community-stat"><span class="community-stat__icon">⚔</span><span><b>PRÓXIMOS EVENTOS</b><small>Descubre actividades del servidor</small></span></div>
-        <a class="community-join" href="tienda.html">ÚNETE A LA AVENTURA <span aria-hidden="true">↗</span></a>
+      <!-- MARQUEE CONTINUO DE PILARES -->
+      <section class="shinobi-marquee" aria-label="Características del servidor">
+        <div class="shinobi-marquee__track">
+          <div class="shinobi-marquee__group">
+            <span>SANDBOX SHINOBI</span>
+            <svg class="marquee-sep" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 12 6 6 12 0 6Z"/></svg>
+            <span>CLANES Y ALDEAS</span>
+            <svg class="marquee-sep" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 12 6 6 12 0 6Z"/></svg>
+            <span>MODPACK JAVA 1.12.2</span>
+            <svg class="marquee-sep" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 12 6 6 12 0 6Z"/></svg>
+            <span>JUTSUS Y COMBATE</span>
+            <svg class="marquee-sep" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 12 6 6 12 0 6Z"/></svg>
+            <span>MISIONES Y PROGRESIÓN</span>
+            <svg class="marquee-sep" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 12 6 6 12 0 6Z"/></svg>
+            <span>EVENTOS DE COMUNIDAD</span>
+            <svg class="marquee-sep" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 0 12 6 6 12 0 6Z"/></svg>
+          </div>
+          <div class="shinobi-marquee__group" aria-hidden="true">
+            <span>SANDBOX SHINOBI</span>
+            <svg class="marquee-sep" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0 12 6 6 12 0 6Z"/></svg>
+            <span>CLANES Y ALDEAS</span>
+            <svg class="marquee-sep" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0 12 6 6 12 0 6Z"/></svg>
+            <span>MODPACK JAVA 1.12.2</span>
+            <svg class="marquee-sep" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0 12 6 6 12 0 6Z"/></svg>
+            <span>JUTSUS Y COMBATE</span>
+            <svg class="marquee-sep" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0 12 6 6 12 0 6Z"/></svg>
+            <span>MISIONES Y PROGRESIÓN</span>
+            <svg class="marquee-sep" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0 12 6 6 12 0 6Z"/></svg>
+            <span>EVENTOS DE COMUNIDAD</span>
+            <svg class="marquee-sep" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0 12 6 6 12 0 6Z"/></svg>
+          </div>
+        </div>
       </section>
 
-      <section class="wiki-promo section-wrap" id="wiki" aria-labelledby="wiki-promo-title">
-        <div class="wiki-promo__art" aria-hidden="true"><span>忍</span><i></i><b></b></div>
+      <!-- EL PICO INTERACTIVO: EL MUNDO SHINOBI (TABS CLIP-PATH + ESCENARIO DINÁMICO) -->
+      <section class="pillars-section section-wrap" id="mundo" aria-labelledby="mundo-title">
+        <div class="section-heading" data-motion="reveal">
+          <div>
+            <h2 id="mundo-title">DOMINA EL CAMINO <span>SHINOBI.</span></h2>
+            <p>Explora los pilares que dan vida a Ninjas Rise. Cada decisión define tu reputación dentro del servidor.</p>
+          </div>
+        </div>
+
+        <div class="pillar-tabs-shell" data-pillar-tabs>
+          <div class="pillar-tabs" role="tablist" aria-label="Pilares de Ninjas Rise">
+            <button class="pillar-tab is-active" type="button" role="tab" aria-selected="true" data-pillar-btn="clanes">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Clanes y Party</span>
+            </button>
+            <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-pillar-btn="jutsus">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              <span>Jutsus y Mods</span>
+            </button>
+            <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-pillar-btn="misiones">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              <span>Mundo Sandbox</span>
+            </button>
+            <button class="pillar-tab" type="button" role="tab" aria-selected="false" data-pillar-btn="eventos">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/></svg>
+              <span>Eventos y Torneos</span>
+            </button>
+          </div>
+          <div class="pillar-tabs__highlight" aria-hidden="true" data-pillar-highlight></div>
+        </div>
+
+        <div class="pillar-stage" data-motion="clip" data-pillar-stage data-theme="clanes">
+          <div class="pillar-stage__aura" aria-hidden="true"></div>
+          <div class="pillar-stage__visual" aria-hidden="true">
+            <span class="pillar-stage__kanji" data-pillar-kanji>絆</span>
+            <div class="pillar-stage__ring"></div>
+            <div class="pillar-stage__tags" data-pillar-tags>
+              <span>Alianzas</span>
+              <span>Equipos PvP</span>
+              <span>Rangos de Clan</span>
+            </div>
+          </div>
+
+          <div class="pillar-stage__body" data-pillar-body>
+            <h3 data-pillar-heading>Forma tu clan y conquista el servidor</h3>
+            <p data-pillar-text>
+              Reúne a tu party en Discord, coordina estrategias y construye el nombre de tu clan. En Ninjas Rise las alianzas y rivalidades mueven la historia de cada temporada.
+            </p>
+            <ul class="pillar-stage__list" data-pillar-list>
+              <li>Equipos organizados para explorar, defender territorio y combatir.</li>
+              <li>Canales dedicados en Discord para reclutamiento y coordinación.</li>
+              <li>Progresión compartida pensada para jugar solo o en escuadra.</li>
+            </ul>
+            <div class="pillar-stage__actions">
+              <a class="button button--primary" href="https://discord.com/invite/btfUdFeqmn" target="_blank" rel="noopener noreferrer">
+                <span>BUSCAR PARTY EN DISCORD</span>
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WIKI PROMO CON PREVIEW INTERACTIVO -->
+      <section class="wiki-promo section-wrap" id="wiki" data-motion="clip" aria-labelledby="wiki-promo-title">
+        <div class="wiki-promo__showcase" aria-hidden="true">
+          <img class="wiki-promo__mark" src="assets/ninja-rise-wiki-mark.png" alt="" width="340" height="140" />
+          <div class="wiki-preview-stack">
+            <div class="wiki-preview-card wiki-preview-card--1">
+              <span class="wiki-preview-card__dot"></span>
+              <strong>Normas del Dojo</strong>
+              <small>Convivencia justa y reglas oficiales</small>
+            </div>
+            <div class="wiki-preview-card wiki-preview-card--2">
+              <span class="wiki-preview-card__dot"></span>
+              <strong>Conexión Java 1.12.2</strong>
+              <small>Instalación del modpack paso a paso</small>
+            </div>
+            <div class="wiki-preview-card wiki-preview-card--3">
+              <span class="wiki-preview-card__dot"></span>
+              <strong>Guía para empezar</strong>
+              <small>Primeros pasos, rangos y soporte</small>
+            </div>
+          </div>
+        </div>
+
         <div class="wiki-promo__content">
-          <span class="section-kicker">GUÍA OFICIAL DE NINJAS RISE</span>
           <h2 id="wiki-promo-title">CONOCE EL CAMINO<br /><span>DEL SHINOBI.</span></h2>
-          <p>Consulta las normas, aprende a entrar al servidor y descubre las guías de la comunidad.</p>
-          <a class="button button--primary" href="wiki.html">ABRIR LA WIKI <span aria-hidden="true">→</span></a>
+          <p>Consulta las normas, aprende a instalar el modpack de Java 1.12.2 y revisa las guías oficiales antes de entrar al servidor.</p>
+          <a class="button button--primary" href="wiki.html">
+            <span>ABRIR LA WIKI</span>
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
         </div>
       </section>
 
+      <!-- PREGUNTAS FRECUENTES CON ACORDEÓN FLUIDO -->
       <section class="faq-section section-wrap" id="preguntas">
-        <div class="section-heading">
-          <div><span class="section-kicker">ANTES DE ENTRAR AL DOJO</span><h2>PREGUNTAS <span>FRECUENTES.</span></h2></div>
+        <div class="section-heading" data-motion="reveal">
+          <div>
+            <h2>PREGUNTAS <span>FRECUENTES.</span></h2>
+            <p>Todo lo esencial para preparar tu launcher y entrar a la comunidad sin contratiempos.</p>
+          </div>
         </div>
+
         <div class="faq-list">
-          <details class="faq-item">
-            <summary>¿Qué tipo de servidor es Ninjas Rise?</summary>
-            <p>Ninjas Rise es un servidor SANDBOX inspirado en el universo shinobi, donde podrás avanzar, escribir tu propia historia y volverte un ninja legendario.</p>
+          <details class="faq-item" data-motion="reveal" data-stagger="1">
+            <summary>
+              <span>¿Qué tipo de servidor es Ninjas Rise?</span>
+              <span class="faq-item__icon" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+            </summary>
+            <div class="faq-item__body">
+              <div class="faq-item__inner">
+                <p>Ninjas Rise es un servidor Sandbox inspirado en el universo shinobi, donde podrás avanzar, escribir tu propia historia y convertirte en un ninja legendario.</p>
+              </div>
+            </div>
           </details>
-          <details class="faq-item">
-            <summary>¿Qué versión necesito para jugar?</summary>
-            <p>Ninjas Rise está preparado para Minecraft Java 1.12.2; asegúrate de que tu launcher tenga esta versión para poder jugar.</p>
+
+          <details class="faq-item" data-motion="reveal" data-stagger="2">
+            <summary>
+              <span>¿Qué versión necesito para jugar?</span>
+              <span class="faq-item__icon" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+            </summary>
+            <div class="faq-item__body">
+              <div class="faq-item__inner">
+                <p>Ninjas Rise está preparado para Minecraft Java Edition 1.12.2. Asegúrate de tener esta versión lista en tu launcher antes de instalar el modpack.</p>
+              </div>
+            </div>
           </details>
-          <details class="faq-item">
-            <summary>¿Necesito descargar mods?</summary>
-            <p>Sí, el servidor cuenta con una variedad de mods agregados para mejorar la experiencia a la hora de jugar. En nuestro Discord oficial encontrarás el modpack necesario.</p>
+
+          <details class="faq-item" data-motion="reveal" data-stagger="3">
+            <summary>
+              <span>¿Necesito descargar mods?</span>
+              <span class="faq-item__icon" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+            </summary>
+            <div class="faq-item__body">
+              <div class="faq-item__inner">
+                <p>Sí, el servidor integra una selección de mods para enriquecer el combate, las técnicas y la exploración. En nuestro Discord oficial encontrarás el modpack listo para instalar.</p>
+              </div>
+            </div>
           </details>
-          <details class="faq-item">
-            <summary>¿Tengo que comprar algo para jugar?</summary>
-            <p>Actualmente el servidor se encuentra en fase de desarrollo; quienes deseen jugar antes de su lanzamiento oficial pueden adquirir el rango de BETATESTER en la tienda oficial.</p>
+
+          <details class="faq-item" data-motion="reveal" data-stagger="4">
+            <summary>
+              <span>¿Tengo que comprar algo para jugar?</span>
+              <span class="faq-item__icon" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+            </summary>
+            <div class="faq-item__body">
+              <div class="faq-item__inner">
+                <p>Actualmente el servidor está en fase de desarrollo. Quienes deseen entrar antes del lanzamiento oficial pueden apoyar el proyecto adquiriendo el rango BETATESTER en la tienda oficial.</p>
+              </div>
+            </div>
           </details>
         </div>
-        <a class="faq-store-link" href="tienda.html">CONSULTAR LA TIENDA <span aria-hidden="true">↗</span></a>
       </section>
 
-      <footer class="site-footer"><a class="brand brand--footer" href="#inicio"><img class="brand__logo" src="assets/ninja-rise-wordmark.png" alt="Ninjas Rise" width="46" height="32" /><span class="brand__name">NINJAS <b>RISE</b><small>MINECRAFT NETWORK</small></span></a><span>HECHO PARA AVENTUREROS. <span class="footer-dot">✦</span> © 2026 NINJAS RISE</span><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
+      <!-- CIERRE CON FUERZA ANTES DEL FOOTER -->
+      <section class="close-cta section-wrap" data-motion="clip" aria-labelledby="close-cta-title">
+        <div class="close-cta__content">
+          <h2 id="close-cta-title">¿LISTO PARA ESCRIBIR TU <span>LEYENDA?</span></h2>
+          <p>Copia la dirección del servidor, únete al Discord oficial para descargar el modpack y asegura tu lugar en la beta abierta.</p>
+          <div class="close-cta__actions">
+            <a class="button button--primary" href="https://discord.com/invite/btfUdFeqmn" target="_blank" rel="noopener noreferrer">
+              <img class="discord-glyph" src="assets/discord-icon-white.png" alt="" aria-hidden="true" width="20" height="20" />
+              <span>ENTRAR AL DISCORD</span>
+            </a>
+            <button class="button button--outline button--copy" type="button" data-copy-server data-copy-morph>
+              <span class="button__label">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>play.ninjasrise.net</span>
+              </span>
+            </button>
+            <a class="button button--ghost" href="tienda.html">
+              <span>VER TIENDA OFICIAL</span>
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <a class="brand brand--footer" href="#inicio">
+          <img class="brand__logo" src="assets/ninja-rise-wordmark.png" alt="Ninjas Rise" width="44" height="32" />
+          <span class="brand__name">NINJAS <b>RISE</b><small>MINECRAFT SERVER</small></span>
+        </a>
+        <span>HECHO PARA AVENTUREROS <span class="footer-dot" aria-hidden="true">◆</span> © 2026 NINJAS RISE</span>
+        <a class="site-footer__top" href="#inicio">
+          <span>VOLVER ARRIBA</span>
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+        </a>
+      </footer>
     </main>
 
     <div class="toast" role="status" aria-live="polite" data-toast></div>
