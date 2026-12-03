@@ -1,156 +1,87 @@
 /* ==========================================================================
    Motion Layer — GPU-only (transform, opacity, clip-path, filter)
-   Works smoothly across desktop & mobile, honoring prefers-reduced-motion.
    ========================================================================== */
 
-/* Top scroll progress bar */
 .scroll-progress {
   position: fixed;
   z-index: 60;
   top: 0;
   left: 0;
   width: 100%;
-  height: 3px;
+  height: 2px;
   pointer-events: none;
   transform: scaleX(0);
   transform-origin: 0 50%;
-  background: linear-gradient(90deg, #9e1522, #ff6b74 60%, #ffc2c6);
-  box-shadow: 0 0 12px rgba(255, 107, 116, 0.55);
+  background: linear-gradient(90deg, var(--crimson-deep), var(--orange-light));
   will-change: transform;
 }
 
-/* Hero choreographed entrance (plays once on load, including mobile) */
+/* Choreographed hero entrance (plays once on load) */
 .has-motion .hero__content > * {
   opacity: 0;
-  transform: translateY(18px);
-  animation: hero-child-in 620ms var(--ease-out) forwards;
+  transform: translateY(20px);
+  animation: hero-child-in 640ms var(--ease-out) forwards;
 }
-.has-motion .hero__content > :nth-child(1) { animation-delay: 60ms; }
-.has-motion .hero__content > :nth-child(2) { animation-delay: 140ms; }
-.has-motion .hero__content > :nth-child(3) { animation-delay: 220ms; }
-.has-motion .hero__content > :nth-child(4) { animation-delay: 290ms; }
-.has-motion .hero__content > :nth-child(5) { animation-delay: 350ms; }
+.has-motion .hero__content > :nth-child(1) { animation-delay: 80ms; }
+.has-motion .hero__content > :nth-child(2) { animation-delay: 170ms; }
+.has-motion .hero__content > :nth-child(3) { animation-delay: 250ms; }
 
-/* Fixed selector: h1 wraps .hero__logo */
-.has-motion .hero__logo {
-  animation: hero-logo-glow 6s 900ms ease-in-out infinite alternate;
-}
-
-.has-motion .hero-art__image {
+.has-motion .hero-characters__img {
   opacity: 0;
-  transform: translate3d(26px, 14px, 0) scale(0.96);
-  animation:
-    hero-art-in 820ms 160ms var(--ease-out) forwards,
-    hero-art-float 7.5s 1100ms ease-in-out infinite alternate;
+  transform: translate3d(0, 28px, 0) scale(0.97);
+  animation: hero-art-in 860ms 160ms var(--ease-out) forwards;
 }
 
-.hero__glow--one { animation: ambient-breathe 8s ease-in-out infinite alternate; }
-.hero__glow--two { animation: ambient-breathe 10s -3s ease-in-out infinite alternate-reverse; }
-
-/* Scroll reveals — varied by type (clip-path wipe vs crisp rise) */
+/* Scroll reveals */
 .has-motion [data-motion="reveal"] {
   opacity: 0;
-  transform: translateY(22px) scale(0.985);
-  transition: opacity 520ms var(--ease-out), transform 580ms var(--ease-out);
+  transform: translateY(20px);
+  transition: opacity 540ms var(--ease-out), transform 600ms var(--ease-out);
 }
 .has-motion [data-motion="reveal"].is-in-view {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-/* Clip-path reveal for featured visual frames (Wiki promo, Store card, Pillar stage) */
-.has-motion [data-motion="clip"] {
-  clip-path: inset(0 0 14% 0 round 16px);
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    clip-path 720ms var(--ease-out),
-    opacity 540ms var(--ease-out),
-    transform 640ms var(--ease-out);
-}
-.has-motion [data-motion="clip"].is-in-view {
-  clip-path: inset(0 0 0 0 round 16px);
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Tight, non-uniform stagger (30-60ms) */
+/* Clip-path wipe for wide editorial imagery */
+.has-motion [data-motion="clip"] {
+  clip-path: inset(0 0 12% 0 round 12px);
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    clip-path 760ms var(--ease-out),
+    opacity 540ms var(--ease-out),
+    transform 640ms var(--ease-out);
+}
+.has-motion [data-motion="clip"].is-in-view {
+  clip-path: inset(0 0 0 0 round 12px);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Non-uniform tight stagger */
 .has-motion [data-stagger="1"] { transition-delay: 0ms; }
 .has-motion [data-stagger="2"] { transition-delay: 45ms; }
 .has-motion [data-stagger="3"] { transition-delay: 85ms; }
 .has-motion [data-stagger="4"] { transition-delay: 120ms; }
 
-/* Section heading underline using GPU scaleX (never width) */
-.section-heading h2 {
-  position: relative;
-  display: inline-block;
-}
-.section-heading h2::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -10px;
-  width: min(100%, 220px);
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--orange), rgba(255, 107, 116, 0));
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 680ms 120ms var(--ease-out);
-}
-.is-in-view .section-heading h2::after {
-  transform: scaleX(1);
-}
-
-/* Button sheen using GPU translateX (never left) */
+/* Subtle GPU button sheen on fine-pointer hover */
 @media (hover: hover) and (pointer: fine) {
-  .button::after {
+  .button--primary::after {
     content: '';
     position: absolute;
     inset: -30% auto -30% 0;
-    width: 44%;
+    width: 42%;
     pointer-events: none;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
     transform: translateX(-160%) skewX(-20deg);
     transition: transform 520ms var(--ease-out);
   }
-  .button:hover::after {
+  .button--primary:hover::after {
     transform: translateX(340%) skewX(-20deg);
-  }
-
-  /* Pointer spotlight on interactive cards (updated directly on card, never on body/hero) */
-  .pillar-stage,
-  .wiki-promo,
-  .hosted-store-card,
-  .hosted-store-benefits article,
-  .close-cta {
-    position: relative;
-  }
-  .pillar-stage::after,
-  .wiki-promo::after,
-  .hosted-store-card::after,
-  .hosted-store-benefits article::after,
-  .close-cta::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    border-radius: inherit;
-    opacity: 0;
-    transition: opacity 280ms var(--ease-out);
-    background: radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 107, 116, 0.13), transparent 72%);
-  }
-  .pillar-stage:hover::after,
-  .wiki-promo:hover::after,
-  .hosted-store-card:hover::after,
-  .hosted-store-benefits article:hover::after,
-  .close-cta:hover::after {
-    opacity: 1;
   }
 }
 
-/* Keyframes */
 @keyframes hero-child-in {
   to { opacity: 1; transform: translateY(0); }
 }
@@ -159,31 +90,15 @@
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
-@keyframes hero-art-float {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(0, -8px, 0); }
-}
-
-@keyframes hero-logo-glow {
-  from { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45)); }
-  to { filter: drop-shadow(0 8px 26px rgba(217, 43, 56, 0.38)); }
-}
-
-@keyframes ambient-breathe {
-  from { opacity: 0.12; transform: scale(0.95); }
-  to { opacity: 0.24; transform: scale(1.06); }
-}
-
 @keyframes marquee-scroll {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
 }
 
-/* Reduced motion: everything rests visible and crisp */
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress { display: none; }
   .has-motion .hero__content > *,
-  .has-motion .hero-art__image,
+  .has-motion .hero-characters__img,
   .has-motion [data-motion="reveal"],
   .has-motion [data-motion="clip"] {
     opacity: 1 !important;
@@ -191,5 +106,4 @@
     clip-path: none !important;
     animation: none !important;
   }
-  .section-heading h2::after { transform: scaleX(1); }
 }

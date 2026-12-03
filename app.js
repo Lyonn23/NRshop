@@ -14,20 +14,20 @@ function showToast(message) {
 }
 
 /* ------------------------------------------------------------------
-   Copiar IP con morph táctil en el botón (blur + scale) y feedback
+   Copiar IP con morph táctil (blur + scale) y feedback inmediato
    ------------------------------------------------------------------ */
 const CHECK_ICON_SVG = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 
 function triggerCopyFeedback(triggerButton) {
   document.querySelectorAll('.server-address').forEach((el) => {
     el.classList.add('is-copied');
-    const title = el.querySelector('strong');
-    if (title && !title.dataset.originalText) title.dataset.originalText = title.textContent;
-    if (title) title.textContent = '¡IP COPIADA!';
+    const label = el.querySelector('[data-server-ip-label]');
+    if (label && !label.dataset.originalText) label.dataset.originalText = label.textContent;
+    if (label) label.textContent = 'IP copiada';
     clearTimeout(el._copyTimer);
     el._copyTimer = setTimeout(() => {
       el.classList.remove('is-copied');
-      if (title && title.dataset.originalText) title.textContent = title.dataset.originalText;
+      if (label && label.dataset.originalText) label.textContent = label.dataset.originalText;
     }, 2000);
   });
 
@@ -40,7 +40,7 @@ function triggerCopyFeedback(triggerButton) {
 
     triggerButton.classList.add('is-morphing');
     triggerButton._morphTimer = setTimeout(() => {
-      label.innerHTML = `${CHECK_ICON_SVG}<span>¡IP COPIADA!</span>`;
+      label.innerHTML = `${CHECK_ICON_SVG}<span>IP copiada</span>`;
       triggerButton.classList.remove('is-morphing');
       triggerButton.classList.add('is-copied');
     }, 110);
@@ -59,7 +59,7 @@ async function copyServerAddress(triggerButton) {
   const address = 'play.ninjasrise.net';
   try {
     await navigator.clipboard.writeText(address);
-    showToast(`¡IP copiada! ${address}`);
+    showToast(`IP copiada: ${address}`);
     triggerCopyFeedback(triggerButton);
   } catch {
     const input = document.createElement('textarea');
@@ -71,24 +71,25 @@ async function copyServerAddress(triggerButton) {
     input.select();
     const copied = document.execCommand('copy');
     input.remove();
-    showToast(copied ? `¡IP copiada! ${address}` : `IP del servidor: ${address}`);
+    showToast(copied ? `IP copiada: ${address}` : `IP del servidor: ${address}`);
     if (copied) triggerCopyFeedback(triggerButton);
   }
 }
 
 /* ------------------------------------------------------------------
-   Media centralizada (assets/site-media.js)
+   Media centralizada desde assets/site-media.js
    ------------------------------------------------------------------ */
 function applySiteMedia() {
   const media = window.NINJA_RISE_MEDIA;
   if (!media) return;
   const imageSource = (value) => (value ? new URL(value, window.location.href).href : '');
+
   const brandLogo = imageSource(media.brandLogo || 'assets/ninja-rise-wordmark.png');
-  document.querySelectorAll('.brand__logo').forEach((image) => {
-    image.src = brandLogo;
-  });
+  document.querySelectorAll('.brand__logo').forEach((image) => { image.src = brandLogo; });
+
   const favicon = document.querySelector('link[rel="icon"]');
   if (favicon && media.favicon) favicon.href = imageSource(media.favicon);
+
   if (media.discordIcon) {
     document.querySelectorAll('.discord-glyph').forEach((image) => {
       image.src = imageSource(media.discordIcon);
@@ -96,14 +97,27 @@ function applySiteMedia() {
   }
   const heroLogo = document.querySelector('.hero__logo');
   if (heroLogo && media.heroLogo) heroLogo.src = imageSource(media.heroLogo);
-  const homeArtImage = document.querySelector('.hero-art__image');
-  if (homeArtImage && media.homeBanner) homeArtImage.src = imageSource(media.homeBanner);
+
+  const heroBg = document.querySelector('.hero__bg-img');
+  if (heroBg && media.heroBg) heroBg.src = imageSource(media.heroBg);
+
+  const homeCharacters = document.querySelector('.hero-characters__img');
+  if (homeCharacters && media.homeBanner) homeCharacters.src = imageSource(media.homeBanner);
+
+  const worldBg = document.querySelector('.world-canvas__img, .store-hero__bg');
+  if (worldBg && media.worldBg) worldBg.src = imageSource(media.worldBg);
+
+  const wikiMark = document.querySelector('.wiki-band__mark');
+  if (wikiMark && media.wikiPromo) wikiMark.src = imageSource(media.wikiPromo);
+
+  const storeMark = document.querySelector('.store-hero__mark');
+  if (storeMark && media.storeBanner) storeMark.src = imageSource(media.storeBanner);
 }
 
 applySiteMedia();
 
 /* ------------------------------------------------------------------
-   Enlaces internos con # sin ensuciar la URL
+   Enlaces internos con # sin ensuciar la barra de direcciones
    ------------------------------------------------------------------ */
 function cleanAddressHash() {
   if (!window.location.hash) return;
@@ -181,18 +195,18 @@ if (siteHeader) {
 }
 
 /* ------------------------------------------------------------------
-   Transición de página rápida (160ms, nunca bloqueante en reduced-motion)
+   Transición rápida entre páginas (150ms, sin bloqueo en reduced-motion)
    ------------------------------------------------------------------ */
 const pageTransition = document.createElement('div');
 pageTransition.className = 'page-transition';
 pageTransition.setAttribute('aria-hidden', 'true');
-pageTransition.innerHTML = '<div class="page-transition__content"><img src="assets/ninja-rise-wordmark.png" alt="" /><span class="page-transition__label">NINJAS RISE</span><span class="page-transition__loader"></span></div>';
+pageTransition.innerHTML = '<div class="page-transition__content"><img src="assets/ninja-rise-wordmark.png" alt="" /><span class="page-transition__label">Ninjas Rise</span></div>';
 document.body.append(pageTransition);
 let transitionTimer;
 
 window.addEventListener('pageshow', () => {
   clearTimeout(transitionTimer);
-  pageTransition.classList.remove('is-visible', 'is-hiding', 'is-leaving');
+  pageTransition.classList.remove('is-visible', 'is-leaving');
   document.body.classList.remove('page-transitioning');
 });
 
@@ -213,20 +227,20 @@ document.addEventListener('click', (event) => {
   const file = destination.pathname.split('/').filter(Boolean).pop() || 'index.html';
   const label = pageTransition.querySelector('.page-transition__label');
   if (label) {
-    label.textContent = file.startsWith('wiki') ? 'ABRIENDO LA WIKI'
-      : file.startsWith('tienda') ? 'ENTRANDO A LA TIENDA'
-      : 'VOLVIENDO AL DOJO';
+    label.textContent = file.startsWith('wiki') ? 'Abriendo la Wiki'
+      : file.startsWith('tienda') ? 'Entrando a la tienda'
+      : 'Volviendo al inicio';
   }
 
   event.preventDefault();
   clearTimeout(transitionTimer);
   pageTransition.classList.add('is-visible', 'is-leaving');
   document.body.classList.add('page-transitioning');
-  transitionTimer = setTimeout(() => window.location.assign(destination.href), 165);
+  transitionTimer = setTimeout(() => window.location.assign(destination.href), 150);
 });
 
 /* ------------------------------------------------------------------
-   Scroll Reveals (funciona en escritorio y móvil; respeta reduced-motion)
+   Scroll Reveals (respeta prefers-reduced-motion)
    ------------------------------------------------------------------ */
 if ('IntersectionObserver' in window && !prefersReducedMotion()) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -244,7 +258,7 @@ if ('IntersectionObserver' in window && !prefersReducedMotion()) {
 }
 
 /* ------------------------------------------------------------------
-   Hero Dimensional Parallax (Scroll + Puntero con lerp, sin mutar CSS vars)
+   Hero Dimensional Parallax (Scroll + Puntero con lerp)
    ------------------------------------------------------------------ */
 const heroSection = document.querySelector('.hero');
 const parallaxLayers = [...document.querySelectorAll('[data-parallax-depth]')];
@@ -258,13 +272,13 @@ if (heroSection && parallaxLayers.length && !prefersReducedMotion()) {
 
   const renderParallax = () => {
     rafId = 0;
-    currentX += (targetX - currentX) * 0.09;
-    currentY += (targetY - currentY) * 0.09;
+    currentX += (targetX - currentX) * 0.085;
+    currentY += (targetY - currentY) * 0.085;
 
     for (const layer of parallaxLayers) {
       const depth = parseFloat(layer.dataset.parallaxDepth || '0');
-      const px = currentX * depth * 32;
-      const py = currentY * depth * 22 + scrollOffset * depth * 70;
+      const px = currentX * depth * 30;
+      const py = currentY * depth * 20 + scrollOffset * depth * 64;
       layer.style.transform = `translate3d(${px.toFixed(2)}px, ${py.toFixed(2)}px, 0)`;
     }
 
@@ -292,14 +306,14 @@ if (heroSection && parallaxLayers.length && !prefersReducedMotion()) {
   });
 
   window.addEventListener('scroll', () => {
-    const h = heroSection.offsetHeight || 700;
+    const h = heroSection.offsetHeight || 720;
     scrollOffset = Math.min(1.2, Math.max(0, window.scrollY / h));
     kickParallax();
   }, { passive: true });
 }
 
 /* ------------------------------------------------------------------
-   Canvas ligero de brasas shinobi en el Hero (pausa fuera de pantalla)
+   Canvas ligero de brasas shinobi (se pausa fuera de pantalla)
    ------------------------------------------------------------------ */
 const embersCanvas = document.querySelector('[data-embers-canvas]');
 if (embersCanvas instanceof HTMLCanvasElement && !prefersReducedMotion()) {
@@ -327,10 +341,10 @@ if (embersCanvas instanceof HTMLCanvasElement && !prefersReducedMotion()) {
     const particles = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: 1.1 + Math.random() * 2.1,
+      r: 1.1 + Math.random() * 2,
       vy: 0.25 + Math.random() * 0.55,
-      vx: (Math.random() - 0.5) * 0.28,
-      alpha: 0.2 + Math.random() * 0.55,
+      vx: (Math.random() - 0.5) * 0.26,
+      alpha: 0.22 + Math.random() * 0.52,
       phase: Math.random() * Math.PI * 2,
     }));
 
@@ -348,7 +362,7 @@ if (embersCanvas instanceof HTMLCanvasElement && !prefersReducedMotion()) {
         const glow = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 108, 118, ${glow.toFixed(3)})`;
+        ctx.fillStyle = `rgba(255, 110, 120, ${glow.toFixed(3)})`;
         ctx.fill();
       }
       frame = requestAnimationFrame(tick);
@@ -370,23 +384,23 @@ if (embersCanvas instanceof HTMLCanvasElement && !prefersReducedMotion()) {
 }
 
 /* ------------------------------------------------------------------
-   Pilares Interactivos "El Mundo Shinobi" (Tabs deslizantes + morph)
+   Pilares Interactivos "El Mundo Shinobi"
    ------------------------------------------------------------------ */
 const PILLAR_DATA = {
   clanes: {
     kanji: '絆',
-    tags: ['Alianzas', 'Equipos PvP', 'Rangos de Clan'],
+    caption: 'Clanes · Alianzas · Territorio',
     heading: 'Forma tu clan y conquista el servidor',
     text: 'Reúne a tu party en Discord, coordina estrategias y construye el nombre de tu clan. En Ninjas Rise las alianzas y rivalidades mueven la historia de cada temporada.',
     list: [
       'Equipos organizados para explorar, defender territorio y combatir.',
       'Canales dedicados en Discord para reclutamiento y coordinación.',
-      'Progresión compartida pensada para jugar solo o en escuadra.',
+      'Progresión pensada para jugar tanto en solitario como en escuadra.',
     ],
   },
   jutsus: {
     kanji: '術',
-    tags: ['Modpack 1.12.2', 'Técnicas Shinobi', 'Combate Fluido'],
+    caption: 'Modpack 1.12.2 · Jutsus · Combate',
     heading: 'Domina jutsus y combate con modpack propio',
     text: 'El servidor funciona en Minecraft Java 1.12.2 con una selección curada de mods para ofrecer habilidades shinobi, armamento temático y duelos con ritmo.',
     list: [
@@ -397,7 +411,7 @@ const PILLAR_DATA = {
   },
   misiones: {
     kanji: '道',
-    tags: ['Sandbox Libre', 'Progresión', 'Exploración'],
+    caption: 'Sandbox libre · Exploración · Progresión',
     heading: 'Avanza a tu ritmo en un mundo Sandbox',
     text: 'Sin caminos rígidos: decide cómo entrenar, qué alianzas formar y qué objetivos perseguir para escalar desde aprendiz hasta ninja legendario.',
     list: [
@@ -408,7 +422,7 @@ const PILLAR_DATA = {
   },
   eventos: {
     kanji: '戦',
-    tags: ['Torneos', 'Beta Abierta', 'Comunidad ES'],
+    caption: 'Torneos · Beta abierta · Comunidad en español',
     heading: 'Participa en eventos y torneos de comunidad',
     text: 'La comunidad en español es el corazón del dojo. Organizamos actividades, pruebas de beta y enfrentamientos anunciados directamente en Discord.',
     list: [
@@ -419,22 +433,15 @@ const PILLAR_DATA = {
   },
 };
 
-const tabsShell = document.querySelector('[data-pillar-tabs]');
+const tabsContainer = document.querySelector('[data-pillar-tabs]');
 const pillarStage = document.querySelector('[data-pillar-stage]');
-if (tabsShell && pillarStage) {
-  const buttons = [...tabsShell.querySelectorAll('[data-pillar-btn]')];
-  const highlight = tabsShell.querySelector('[data-pillar-highlight]');
+if (tabsContainer && pillarStage) {
+  const buttons = [...tabsContainer.querySelectorAll('[data-pillar-btn]')];
   const kanjiEl = pillarStage.querySelector('[data-pillar-kanji]');
-  const tagsEl = pillarStage.querySelector('[data-pillar-tags]');
+  const captionEl = pillarStage.querySelector('[data-pillar-caption]');
   const headingEl = pillarStage.querySelector('[data-pillar-heading]');
   const textEl = pillarStage.querySelector('[data-pillar-text]');
   const listEl = pillarStage.querySelector('[data-pillar-list]');
-
-  const moveHighlight = (activeBtn) => {
-    if (!highlight || !activeBtn) return;
-    highlight.style.width = `${activeBtn.offsetWidth}px`;
-    highlight.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
-  };
 
   let switchTimer;
   const selectPillar = (key, btn) => {
@@ -446,16 +453,15 @@ if (tabsShell && pillarStage) {
       b.classList.toggle('is-active', active);
       b.setAttribute('aria-selected', String(active));
     });
-    moveHighlight(btn);
 
     clearTimeout(switchTimer);
     pillarStage.classList.add('is-switching');
     switchTimer = setTimeout(() => {
       pillarStage.dataset.theme = key;
       if (kanjiEl) kanjiEl.textContent = data.kanji;
+      if (captionEl) captionEl.textContent = data.caption;
       if (headingEl) headingEl.textContent = data.heading;
       if (textEl) textEl.textContent = data.text;
-      if (tagsEl) tagsEl.innerHTML = data.tags.map((t) => `<span>${t}</span>`).join('');
       if (listEl) listEl.innerHTML = data.list.map((item) => `<li>${item}</li>`).join('');
       pillarStage.classList.remove('is-switching');
     }, prefersReducedMotion() ? 0 : 140);
@@ -464,50 +470,19 @@ if (tabsShell && pillarStage) {
   buttons.forEach((btn, idx) => {
     btn.addEventListener('click', () => selectPillar(btn.dataset.pillarBtn, btn));
     btn.addEventListener('keydown', (event) => {
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp' &&
+          event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
       event.preventDefault();
-      const next = buttons[(idx + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length];
+      const step = (event.key === 'ArrowDown' || event.key === 'ArrowRight') ? 1 : -1;
+      const next = buttons[(idx + step + buttons.length) % buttons.length];
       next.focus();
       selectPillar(next.dataset.pillarBtn, next);
     });
   });
-
-  const initialActive = buttons.find((b) => b.classList.contains('is-active')) || buttons[0];
-  requestAnimationFrame(() => moveHighlight(initialActive));
-  window.addEventListener('resize', () => {
-    const current = buttons.find((b) => b.classList.contains('is-active'));
-    if (current) moveHighlight(current);
-  }, { passive: true });
 }
 
 /* ------------------------------------------------------------------
-   Spotlight sutil sobre tarjetas destacadas (solo puntero fino)
-   ------------------------------------------------------------------ */
-const spotlightSelector = '.pillar-stage, .wiki-promo, .hosted-store-card, .hosted-store-benefits article, .close-cta';
-let spotFrame = 0;
-let spotTarget = null;
-let spotX = 0;
-let spotY = 0;
-
-document.addEventListener('pointermove', (event) => {
-  if (!finePointerQuery.matches || prefersReducedMotion()) return;
-  const target = event.target instanceof Element ? event.target.closest(spotlightSelector) : null;
-  if (!target) return;
-  spotTarget = target;
-  spotX = event.clientX;
-  spotY = event.clientY;
-  if (spotFrame) return;
-  spotFrame = requestAnimationFrame(() => {
-    spotFrame = 0;
-    if (!spotTarget) return;
-    const bounds = spotTarget.getBoundingClientRect();
-    spotTarget.style.setProperty('--spot-x', `${(spotX - bounds.left).toFixed(1)}px`);
-    spotTarget.style.setProperty('--spot-y', `${(spotY - bounds.top).toFixed(1)}px`);
-  });
-}, { passive: true });
-
-/* ------------------------------------------------------------------
-   Barra de progreso de scroll + estado del header
+   Barra de progreso de scroll + estado translúcido del header
    ------------------------------------------------------------------ */
 const scrollProgress = document.createElement('div');
 scrollProgress.className = 'scroll-progress';
@@ -520,7 +495,7 @@ const updateScrollUI = () => {
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
   const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
   scrollProgress.style.transform = `scaleX(${progress})`;
-  if (siteHeader) siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+  if (siteHeader) siteHeader.classList.toggle('is-scrolled', window.scrollY > 28);
 };
 
 const scheduleScrollUI = () => {

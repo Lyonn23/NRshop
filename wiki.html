@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Wiki de Ninjas Rise: normas, guías de conexión Java 1.12.2 y comunidad." />
-    <meta name="theme-color" content="#0c0e14" />
+    <meta name="theme-color" content="#090b10" />
     <title>Wiki — Ninjas Rise</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,12 +24,12 @@
   <body class="wiki-page">
     <header class="site-header wiki-header">
       <a class="brand" href="index.html">
-        <img class="brand__logo" src="assets/ninja-rise-wordmark.png" alt="Logo de Ninjas Rise" width="58" height="44" />
-        <span class="brand__name">NINJAS <b>RISE</b><small>WIKI OFICIAL</small></span>
+        <img class="brand__logo" src="assets/ninja-rise-wordmark.png" alt="Logo de Ninjas Rise" width="52" height="40" />
+        <span class="brand__name">NINJAS <b>RISE</b></span>
       </a>
       <label class="wiki-search">
         <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" placeholder="Buscar en la wiki…" aria-label="Buscar en la wiki" data-wiki-search />
+        <input type="search" placeholder="Buscar en la wiki" aria-label="Buscar en la wiki" data-wiki-search />
         <kbd>Ctrl K</kbd>
       </label>
       <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -39,14 +39,14 @@
         <a class="main-nav__link" href="tienda.html">Tienda</a>
       </nav>
       <div class="header-actions">
-        <a class="discord-button" href="https://discord.com/invite/btfUdFeqmn" target="_blank" rel="noopener noreferrer">
-          <img class="discord-glyph" src="assets/discord-icon-white.png" alt="" aria-hidden="true" width="20" height="20" />
+        <a class="discord-link" href="https://discord.com/invite/btfUdFeqmn" target="_blank" rel="noopener noreferrer">
+          <img class="discord-glyph" src="assets/discord-icon-white.png" alt="" aria-hidden="true" width="19" height="19" />
           <span>Discord</span>
         </a>
         <button class="server-address" type="button" data-copy-server>
           <span class="server-address__dot" aria-hidden="true"></span>
-          <span class="server-address__copy"><strong>IP DEL SERVIDOR</strong><small>play.ninjasrise.net</small></span>
-          <svg class="icon-svg server-address__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span data-server-ip-label>play.ninjasrise.net</span>
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
         </button>
       </div>
     </header>
@@ -60,47 +60,46 @@
     <main class="wiki-layout">
       <aside class="wiki-sidebar" data-wiki-sidebar>
         <a class="wiki-welcome is-current" href="#bienvenida">
-          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
           <span>Bienvenido a Ninjas Rise</span>
         </a>
-        <span class="wiki-sidebar-heading">INFORMACIÓN</span>
+        <span class="wiki-sidebar-heading">Información</span>
         <a class="wiki-side-link" href="#normas">
-          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span>Normas principales</span>
         </a>
-        <span class="wiki-sidebar-heading">TUTORIALES</span>
+        <span class="wiki-sidebar-heading">Tutoriales</span>
         <details open>
           <summary>
-            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/></svg>
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/></svg>
             <span>Servidor</span>
           </summary>
           <a href="#java">Java Edition 1.12.2</a>
         </details>
         <a class="wiki-side-link" href="#guia">
-          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           <span>Guía para empezar</span>
         </a>
         <a class="wiki-side-link" href="#rangos">
-          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
           <span>Rangos y donaciones</span>
         </a>
         <a class="wiki-side-link" href="#discord">
-          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           <span>Comunidad de Discord</span>
         </a>
         <a class="wiki-tech" href="tienda.html">
-          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           <span>Apoya al servidor</span>
         </a>
       </aside>
 
       <article class="wiki-article" id="bienvenida">
-        <div class="wiki-banner" role="img" aria-label="Logo oficial de Ninjas Rise"></div>
+        <div class="wiki-banner" role="img" aria-label="Ninjas Rise"></div>
         <div class="wiki-content">
           <div class="wiki-breadcrumb"><a href="index.html">Ninjas Rise</a><span>/</span><span>Información</span></div>
           <h1>Bienvenido a Ninjas Rise</h1>
-          <p class="wiki-lead">¡Nos alegra darte la bienvenida a <strong>Ninjas Rise</strong>!</p>
-          <p>Esta wiki reúne la información esencial para comenzar tu aventura: reglas de convivencia, tutoriales de conexión y guías de la comunidad. Explora con respeto, apoya a tu equipo y vuelve a consultar esta página para conocer las novedades del servidor.</p>
+          <p>Esta wiki reúne la información esencial para comenzar tu aventura en <strong>Ninjas Rise</strong>: reglas de convivencia, tutoriales de conexión y guías de la comunidad. Explora con respeto, apoya a tu equipo y vuelve a consultar esta página para conocer las novedades del servidor.</p>
           <p>La ambientación toma inspiración del mundo shinobi y del anime; los nombres, rangos y sistemas específicos de Ninjas Rise se anunciarán aquí cuando estén confirmados.</p>
 
           <div class="wiki-callout">
@@ -108,7 +107,7 @@
             <span>Ninjas Rise está preparado para Minecraft Java Edition 1.12.2. La dirección de conexión se confirmará antes de la apertura oficial. No compres rangos que todavía no hayan sido anunciados por el equipo.</span>
           </div>
 
-          <section class="wiki-topic" id="normas" data-motion="reveal">
+          <section class="wiki-topic" id="normas">
             <h2>Normas principales</h2>
             <p>La comunidad debe ser segura y agradable para todas las personas. El resto de las reglas están especificadas en el Discord oficial y también se publicarán aquí antes de la apertura.</p>
             <ul>
@@ -119,7 +118,7 @@
             </ul>
           </section>
 
-          <section class="wiki-topic" id="servidor" data-motion="reveal">
+          <section class="wiki-topic" id="servidor">
             <h2>Conéctate al servidor</h2>
             <p>Conéctate usando Minecraft Java Edition 1.12.2 con el modpack oficial disponible en Discord.</p>
             <div class="wiki-platform-grid">
@@ -130,7 +129,7 @@
             </div>
           </section>
 
-          <section class="wiki-topic" id="guia" data-motion="reveal">
+          <section class="wiki-topic" id="guia">
             <h2>Guía para empezar</h2>
             <ol>
               <li>Lee las normas y las instrucciones de conexión.</li>
@@ -140,25 +139,25 @@
             </ol>
           </section>
 
-          <section class="wiki-topic" id="rangos" data-motion="reveal">
+          <section class="wiki-topic" id="rangos">
             <h2>Rangos y donaciones</h2>
             <p>Los rangos permanentes y las suscripciones para rangos temporales aparecen en secciones separadas de la tienda. También puedes hacer una donación desde $1 USD. Todas las recompensas son opcionales.</p>
             <a class="button button--primary" href="tienda.html">
-              <span>IR A LA TIENDA</span>
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <span>Ir a la tienda</span>
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
           </section>
 
-          <section class="wiki-topic" id="discord" data-motion="reveal">
+          <section class="wiki-topic" id="discord">
             <h2>Comunidad de Discord</h2>
             <p>Únete al servidor de Discord para recibir avisos, descargar el modpack y conversar con la comunidad. Las compras se realizan de forma independiente en Tip4Serv.</p>
             <a class="button button--outline" href="https://discord.com/invite/btfUdFeqmn" target="_blank" rel="noopener noreferrer">
               <img class="discord-glyph" src="assets/discord-icon-white.png" alt="" aria-hidden="true" width="18" height="18" />
-              <span>ABRIR DISCORD</span>
+              <span>Abrir Discord</span>
             </a>
           </section>
 
-          <footer class="wiki-article-footer">Hecho para aventureros <span aria-hidden="true">◆</span> Ninjas Rise</footer>
+          <footer class="wiki-article-footer">Hecho para aventureros · Ninjas Rise</footer>
         </div>
       </article>
     </main>
